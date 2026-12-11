@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örle — шаг к профессии</title>
+<style>
+:root{--ink:#19143a;--muted:#554d72;--paper:#f5f2ff;--line:#ded7f4;--violet:#5526c7;--accent:#5526c7;--tint:#ede5ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1200px,calc(100% - 36px));margin:auto}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{cursor:pointer;font:inherit;font-weight:750;color:var(--ink);background:white;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+button:hover:not(:disabled){box-shadow:0 4px 12px #23174b22}
+button:focus-visible,input:focus-visible{outline:3px solid #7f3bea;outline-offset:3px}
+.nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#language{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:12px;padding:9px 6px}
+#language:focus-visible{outline:3px solid #7f3bea;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.brand{border:0;padding:0;font-weight:900;font-size:1.22rem}
+.brand span[aria-hidden]{display:inline-grid;place-items:center;width:35px;height:35px;background:var(--violet);color:white;border-radius:10px;margin-right:8px}
+#count{color:var(--violet);white-space:nowrap}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+main{padding:24px 0 46px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);align-items:center;gap:18px;min-height:350px;background:linear-gradient(120deg,#311384,#6528d7 72%,#9c47e3);color:white;border-radius:28px;padding:clamp(24px,5vw,62px)}
+.hero h1{font-size:clamp(2.4rem,6.5vw,5rem);line-height:.99;letter-spacing:-.065em;margin-bottom:18px}
+.hero p{max-width:460px;color:#f6edff;font-size:1.05rem}
+.hero .primary{background:#ffe56c;color:#211236;border-color:#ffe56c}
+.hero-visual{position:relative;min-height:236px;display:grid;place-items:center}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;width:235px;height:235px;border:1px solid #ffffff50;border-radius:50%;transform:rotate(-20deg) scaleX(1.28)}
+.hero-visual:after{width:174px;height:174px}
+.hero-icons{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,86px);gap:16px;transform:rotate(-9deg)}
+.hero-icons span{display:grid;place-items:center;height:82px;border-radius:22px;background:#ffdf72;color:#261651;font-size:39px;box-shadow:0 9px 0 #26165163}
+.hero-icons span:nth-child(2){background:#a7f2dd;transform:translateY(-10px)}
+.hero-icons span:nth-child(3){background:#ffb5df}
+.hero-icons span:nth-child(4){background:#b9d5ff;transform:translateY(-10px)}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:12px}
+h3{line-height:1.2;margin-bottom:8px}
+.section{margin-top:32px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card,.panel{border:1px solid var(--line);background:white;border-radius:20px;padding:22px}
+.card{display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(155deg,var(--tint),white 62%);border-top:5px solid var(--accent);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 22px #38276e17}
+.card h3{overflow-wrap:anywhere}.card p{flex:1}.card button{width:100%}
+[data-job="logistics"]{--accent:#9b3b09;--tint:#ffe4bd}
+[data-job="testing"]{--accent:#214bab;--tint:#dce8ff}
+[data-job="design"]{--accent:#912570;--tint:#ffe0f3}
+[data-job="journalism"]{--accent:#a52d3e;--tint:#ffe1e3}
+[data-job="architecture"]{--accent:#6438a7;--tint:#ede1ff}
+[data-job="data"]{--accent:#12706f;--tint:#d6f4fa}
+[data-job="ecology"]{--accent:#23653b;--tint:#def5d9}
+[data-job="events"]{--accent:#7f4e03;--tint:#fff0b5}
+.icon{display:grid;place-items:center;width:62px;height:55px;border-radius:15px;margin-bottom:14px;font-size:29px;background:var(--tint)}
+.meta{font-weight:750;color:var(--accent);font-size:.83rem;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel{max-width:880px;margin:0 auto;padding:clamp(16px,4.5vw,42px)}
+.mission-title{display:flex;align-items:center;gap:16px;padding:16px;background:var(--tint);border-radius:16px;margin-bottom:22px}
+.mission-title .icon,.mission-title h2{margin:0}.mission-title .icon{flex:none;background:#ffffffa8}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:10px 0 18px}
+caption{text-align:left;font-weight:750}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px 10px}th{background:var(--tint)}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:var(--tint);border-radius:12px;margin:12px 0}
+.route span{padding:5px 10px;background:white;border-radius:8px;font-weight:750}.route b{color:var(--accent)}
+.arrivals{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding:0;list-style:none}
+.arrivals li{padding:10px;border-radius:10px;background:#dbf6e2;color:#185130}.arrivals .late{background:#ffe1e3;color:#822536}
+.case{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.case:has(input:checked){background:var(--tint);border-color:var(--accent)}
+.case input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+fieldset{border:0;margin:0 0 15px;padding:0}legend{font-weight:800}
+.feedback{background:var(--tint);border-left:4px solid var(--accent);border-radius:12px;padding:16px;margin:18px 0}
+.feedback p:last-child{margin-bottom:0}.status{min-height:1.55em;margin:10px 0;color:var(--muted)}
+.progress-label{display:block;font-weight:750;margin-bottom:6px}
+progress{display:block;width:100%;height:14px;accent-color:var(--violet);margin-bottom:20px}
+.interest-group{margin:24px 0}.interest-group .feedback{margin:8px 0}.interest-group h4{margin:0 0 4px}
+.export{margin:0 8px 8px 0}#saved{margin-bottom:16px}
+footer{padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hero{grid-template-columns:1fr;gap:0}.hero-visual{min-height:130px;margin-top:16px}.hero-icons{grid-template-columns:repeat(4,minmax(37px,1fr));gap:7px}.hero-icons span{height:52px;width:52px;border-radius:12px;font-size:25px}.hero-visual:before,.hero-visual:after{display:none}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.daily-banner{margin-top:18px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--tint);border-left:5px solid var(--accent);border-radius:18px}
+.daily-banner h2{margin-bottom:6px;font-size:clamp(1.35rem,3vw,2rem)}.daily-banner p:last-child{margin-bottom:0}
+.daily-history{background:#eee6ff;border-radius:15px;padding:16px;margin:18px 0}
+.daily-history .row{color:#4c229d;margin:8px 0 12px;gap:16px}
+.catalog-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:16px 0}
+.catalog-filters label{min-width:0;font-weight:750}
+.catalog-filters input,.catalog-filters select{display:block;width:100%;font:inherit;padding:10px 12px;margin-top:5px;color:var(--ink);background:white;border:1px solid var(--line);border-radius:12px}
+#career-more{display:block;margin:18px auto 0}#career-more[hidden]{display:none}
+@media(max-width:600px){.catalog-filters{grid-template-columns:1fr}}
+.orle-hub{margin:24px 0;padding:24px;border-radius:24px;background:#f1efff}.orle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.orle-grid button{min-height:112px;background:hsl(var(--h),70%,90%);color:#202044;border:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800}.orle-grid button span{font-size:34px}.orle-grid button:hover{transform:translateY(-3px)}#extraout{margin-top:18px}textarea{padding:12px;border-radius:12px}progress{accent-color:#7257e8;max-width:100%}</style>
+<style>.city-scroll{overflow:auto;border-radius:24px;background:#b7d9b2;padding:12px}.city-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;min-width:650px;padding:24px;background:repeating-linear-gradient(0deg,transparent 0 31%,#687984 31% 34%,transparent 34% 65%,#687984 65% 68%,transparent 68% 100%),repeating-linear-gradient(90deg,#c5e3b9 0 31%,#687984 31% 34%,#c5e3b9 34% 65%,#687984 65% 68%,#c5e3b9 68% 100%);border:5px solid #f4f1d7;border-radius:20px}.city-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eaf5df!important;color:#20344a!important;border:3px solid transparent;border-radius:18px;padding:8px;min-width:0;transition:transform .2s;box-shadow:0 5px 0 #8ab18a}.city-tile:hover,.city-tile[aria-pressed=true]{border-color:var(--district);transform:translateY(-4px)}.city-tile svg{width:100%;height:135px;overflow:visible}.city-tile strong{font-size:15px;line-height:1.2}.city-tile small{font-size:12px;color:#456052}.city-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.city-jobs button{text-align:left}#city-details{margin-top:24px;padding:20px;background:#f0f5ff;border-radius:18px}</style><style>.world-district{cursor:pointer;transition:filter .2s}.world-district:hover,.world-district:focus{filter:brightness(1.15) drop-shadow(0 0 5px white)}.city-scroll{background:#8bd9e7!important}</style><style>.city-full{position:relative;width:100%;}.city-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.city-top h1{margin:0;font-size:28px}.city-top span{flex:1}.city-viewport{height:75vh;min-height:440px;overflow:hidden;border-radius:22px;background:#8bd9e7;box-shadow:0 12px 35px #173b4030}.city-viewport svg{touch-action:none;cursor:grab}.world-district{cursor:pointer}.world-district:hover{filter:brightness(1.12) drop-shadow(0 0 5px #fff)}#city-dialog{width:min(650px,92vw);max-height:80vh;border:0;border-radius:24px;padding:25px;box-shadow:0 20px 80px #1238}#city-dialog::backdrop{background:#12243b99}#city-close{float:right}body:has(.city-full) main{max-width:1600px;width:98%;padding:10px}</style><style>
+:root{--paper:#f5f8fc;--ink:#19263d;--muted:#62718a;--line:#e1e8f0;--violet:#6554db;--accent:#6554db;--tint:#eae7ff;--surface:#fff}
+body{padding-left:240px}header{position:sticky;top:0;z-index:10;background:var(--surface);box-shadow:0 3px 20px #23365b09}nav,main,footer{width:min(1280px,calc(100% - 48px))}nav{min-height:70px}.brand{font-size:1.6rem;letter-spacing:-.06em}.brand span[aria-hidden]{background:linear-gradient(135deg,#16b9b1,#6554db);border-radius:13px}button{transition:transform .18s,box-shadow .18s}button:hover:not(:disabled){transform:translateY(-2px)}.q-side{position:fixed;inset:0 auto 0 0;width:240px;background:var(--surface);border-right:1px solid var(--line);z-index:20;padding:24px 15px;overflow:auto}.q-logo{font-size:30px;font-weight:900;letter-spacing:-2px;color:#6554db;padding:0 12px 18px}.q-logo small{display:block;font-size:10px;letter-spacing:2px;color:#159d99}.q-side button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;font-size:14px;margin:3px 0;padding:12px;color:var(--muted)}.q-side button.active{background:#eae7ff;color:#5142c6}.q-side svg{width:22px;height:22px;flex:none}.q-side .q-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--muted);margin:20px 12px 8px}.hero{background:linear-gradient(120deg,#4035b7,#7462e9 65%,#14b8b0);min-height:350px;border-radius:30px;box-shadow:0 15px 40px #6554db22}.hero h1{font-size:clamp(2.2rem,4vw,4.1rem)}.hero-visual:before,.hero-visual:after{display:none}.hero-icons{display:none}.hero-visual svg{width:min(100%,340px);filter:drop-shadow(0 16px 12px #27246a44)}.q-pattern{position:absolute;right:0;top:0;width:90px;height:100%;opacity:.17;pointer-events:none}.orle-hub{background:transparent;padding:0}.orle-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.orle-grid button{border:1px solid #ffffff88;border-radius:22px;min-height:145px;text-align:left;padding:20px;box-shadow:0 5px 15px #26334b0a}.orle-grid button span{font-size:30px}.card,.panel{background:var(--surface);box-shadow:0 6px 24px #243c6010}.daily-banner{background:#fff0cf;border:0;border-radius:22px}.q-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.q-stats div{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:18px}.q-stats strong{display:block;font-size:25px;color:#6554db}.q-stats small{color:var(--muted)}.q-toast{position:fixed;bottom:24px;right:24px;background:#147f72;color:white;padding:16px 24px;border-radius:18px;z-index:100;box-shadow:0 8px 30px #0003}.q-dark{--paper:#151a2c;--surface:#20283c;--ink:#edf2ff;--muted:#b3bfd7;--line:#39435b;--tint:#343052;--violet:#b7aaff}.q-dark button,.q-dark #language,.q-dark input,.q-dark select,.q-dark textarea{background:var(--surface);color:var(--ink)}.q-dark .primary{background:#6554db;color:white}.q-dark .orle-grid button{color:#202044}.q-dark .daily-banner{background:#403824}.q-dark .q-side button.active{background:#39305d;color:#e1d9ff}.q-dark .route span,.q-dark dialog{background:var(--surface);color:var(--ink)}.q-dark .hero .primary{background:#ffe56c;color:#211236}.q-dark .city-top{color:var(--ink)}@media(max-width:850px){body{padding-left:0;padding-bottom:76px}.q-side{inset:auto 0 0;width:100%;height:72px;display:flex;gap:5px;padding:6px;overflow-x:auto;border-top:1px solid var(--line)}.q-side .q-logo,.q-side .q-label{display:none}.q-side button{min-width:92px;width:auto;flex-direction:column;gap:3px;font-size:10px;padding:5px;margin:0;text-align:center;justify-content:center}nav,main,footer{width:calc(100% - 24px)}.nav-actions{gap:4px}#city-nav{display:none}.q-stats div{padding:10px}.q-stats strong{font-size:20px}}@media(prefers-reduced-motion:no-preference){#app>section{animation:q-in .25s ease-out}@keyframes q-in{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style><style>.grade-panel{padding:16px 20px;margin-bottom:18px;border:1px solid #14b8b0;border-radius:18px;background:var(--paper,transparent)}.grade-panel p{margin:6px 0 10px}#orle-grade{max-width:130px}</style></head>
+<body>
+<header><nav id="navigation" aria-label="Главное меню"><button class="brand" data-page="home"><span aria-hidden="true">↗</span><span lang="kk-Latn">Örle</span></button><div class="nav-actions">
+<select id="orle-grade" aria-label="Класс"><option value="9">9</option><option value="10">10</option><option value="11">11</option></select><button id="q-theme" type="button" aria-label="Theme">◐</button><select id="language" aria-label="Язык приложения">
+  <option value="kk" lang="kk">Қазақша</option>
+  <option value="ru" lang="ru" selected>Русский</option>
+  <option value="en" lang="en">English</option>
+</select>
+<button data-page="city" id="city-nav">🏙️ Город профессий</button><button data-page="results"><span id="results-label">Мои итоги</span> <span id="count"></span></button></div></nav></header>
+<aside class="q-side" id="q-side"></aside><main id="app"></main>
+<footer id="footer">Профориентационная платформа для 9–11 классов</footer>
+<script>
+'use strict';
+
+const careerGroups = {
+  "it": [
+    "ИТ и данные",
+    "IT және деректер",
+    "IT and data",
+    "💻"
+  ],
+  "health": [
+    "Здравоохранение",
+    "Денсаулық сақтау",
+    "Healthcare",
+    "🩺"
+  ],
+  "education": [
+    "Образование и помощь людям",
+    "Білім беру және әлеуметтік көмек",
+    "Education and social support",
+    "📚"
+  ],
+  "engineering": [
+    "Инженерия и строительство",
+    "Инженерия және құрылыс",
+    "Engineering and construction",
+    "📐"
+  ],
+  "trades": [
+    "Рабочие специальности",
+    "Жұмысшы мамандықтары",
+    "Skilled trades",
+    "🛠️"
+  ],
+  "transport": [
+    "Транспорт и логистика",
+    "Көлік және логистика",
+    "Transport and logistics",
+    "🚚"
+  ],
+  "business": [
+    "Бизнес и управление",
+    "Бизнес және басқару",
+    "Business and management",
+    "📊"
+  ],
+  "creative": [
+    "Медиа, дизайн и коммуникации",
+    "Медиа, дизайн және коммуникация",
+    "Media, design and communication",
+    "🎨"
+  ],
+  "services": [
+    "Сельское хозяйство и услуги",
+    "Ауыл шаруашылығы және қызмет көрсету",
+    "Agriculture and services",
+    "🌿"
+  ]
+};
+const originalGroups = {"logistics": "transport", "testing": "it", "design": "creative", "journalism": "creative", "architecture": "engineering", "data": "it", "ecology": "services", "events": "business"};
+
+const quickCareers = [
+  ["frontend", "it", ["Frontend-разработчик", "Frontend әзірлеуші", "Frontend developer"], ["Проверить, что меню сайта помещается на узком экране", "Сайт мәзірінің тар экранға сыятынын тексеру", "Check whether the site menu fits a narrow screen"], ["Проверить только вид на широком мониторе", "Тек кең монитордағы көріністі тексеру", "Check only the desktop layout"]],
+  ["backend", "it", ["Backend-разработчик", "Backend әзірлеуші", "Backend developer"], ["Проверить доступ к заказу на сервере", "Тапсырысқа кіру құқығын серверде тексеру", "Check order access on the server"], ["Просто скрыть кнопку просмотра", "Көру батырмасын ғана жасыру", "Only hide the view button"]],
+  ["mobile", "it", ["Мобильный разработчик", "Мобильді қосымша әзірлеушісі", "Mobile developer"], ["Проверить восстановление черновика после закрытия приложения", "Қосымшаны жапқаннан кейін нобайдың қалпына келуін тексеру", "Test draft restoration after closing the app"], ["Проверить только первый запуск", "Тек алғашқы іске қосуды тексеру", "Test only the first launch"]],
+  ["sysadmin", "it", ["Системный администратор", "Жүйелік әкімші", "Systems administrator"], ["Проверить восстановление файлов из резервной копии", "Файлдарды сақтық көшірмеден қалпына келтіруді тексеру", "Test restoring files from a backup"], ["Убедиться только в наличии папки с копиями", "Көшірме бумасының барын ғана тексеру", "Only check that a backup folder exists"]],
+  ["network", "it", ["Сетевой инженер", "Желі инженері", "Network engineer"], ["Сравнить работу сети по кабелю и по Wi-Fi", "Кабель мен Wi-Fi желісінің жұмысын салыстыру", "Compare wired and Wi-Fi performance"], ["Сразу заменить все компьютеры", "Барлық компьютерді бірден ауыстыру", "Replace every computer immediately"]],
+  ["security", "it", ["Специалист по кибербезопасности", "Киберқауіпсіздік маманы", "Cybersecurity specialist"], ["Проверить, у кого есть доступ к школьным данным", "Мектеп деректеріне кімнің қол жеткізе алатынын тексеру", "Review who can access school data"], ["Выдать всем одинаковый доступ", "Барлығына бірдей рұқсат беру", "Give everyone the same access"]],
+  ["database", "it", ["Администратор баз данных", "Дерекқор әкімшісі", "Database administrator"], ["Проверить правила, предотвращающие дубли записей", "Жазбалардың қайталануын болдырмайтын ережелерді тексеру", "Check rules that prevent duplicate records"], ["Удалить похожие строки без проверки", "Ұқсас жолдарды тексермей жою", "Delete similar rows without checking"]],
+  ["devops", "it", ["DevOps-инженер", "DevOps инженері", "DevOps engineer"], ["Проверить обновление на тестовой среде", "Жаңартуды сынақ ортасында тексеру", "Test the update in a staging environment"], ["Выпустить обновление сразу всем", "Жаңартуды бірден барлығына шығару", "Roll the update out to everyone immediately"]],
+  ["ai", "it", ["Инженер по машинному обучению", "Машиналық оқыту инженері", "Machine learning engineer"], ["Оценить модель на данных, которых не было при обучении", "Үлгіні оқытуға қатыспаған деректермен бағалау", "Evaluate the model on unseen data"], ["Оценить точность только на учебных данных", "Дәлдікті тек оқыту деректерімен бағалау", "Measure accuracy only on the training data"]],
+  ["support", "it", ["Специалист техподдержки", "Техникалық қолдау маманы", "IT support specialist"], ["Попросить описать шаги и точный текст ошибки", "Қадамдар мен қатенің нақты мәтінін сұрау", "Ask for the steps and exact error message"], ["Посоветовать заменить устройство без диагностики", "Тексермей құрылғыны ауыстыруды ұсыну", "Suggest replacing the device without diagnosis"]],
+  ["gp", "health", ["Врач общей практики", "Жалпы практика дәрігері", "General practitioner"], ["Начать приём со сбора сведений о жалобах", "Қабылдауды шағымдар туралы мәлімет жинаудан бастау", "Start by gathering information about the patient’s concerns"], ["Сделать вывод только по возрасту пациента", "Тек жасы бойынша қорытынды жасау", "Reach a conclusion from age alone"]],
+  ["nurse", "health", ["Медицинская сестра или брат", "Мейіргер", "Nurse"], ["Передать следующей смене актуальные записи наблюдений", "Келесі ауысымға бақылау жазбаларын тапсыру", "Hand over current observation notes to the next shift"], ["Рассказать о наблюдениях без записи важных изменений", "Маңызды өзгерістерді жазбай ауызша айту", "Give a handover without recording important changes"]],
+  ["paramedic", "health", ["Фельдшер", "Фельдшер", "Paramedic"], ["Уточнить адрес и способ связи при передаче вызова", "Шақыруды беру кезінде мекенжай мен байланыс тәсілін нақтылау", "Confirm the address and contact details when relaying a call"], ["Передать только название района", "Тек ауданның атауын айту", "Pass on only the district name"]],
+  ["dentist", "health", ["Стоматолог", "Тіс дәрігері", "Dentist"], ["Перед осмотром уточнить, что именно беспокоит пациента", "Тексеру алдында науқасты не мазалайтынын сұрау", "Ask what is bothering the patient before the exam"], ["Предположить причину без разговора с пациентом", "Науқаспен сөйлеспей себебін болжау", "Assume the cause without asking the patient"]],
+  ["pharmacist", "health", ["Фармацевт", "Фармацевт", "Pharmacist"], ["Сверить маркировку упаковки с назначением", "Қаптамадағы таңбаны тағайындаумен салыстыру", "Check the package label against the prescription"], ["Выбрать препарат по цвету коробки", "Дәріні қорабының түсіне қарап таңдау", "Choose a product by the color of its box"]],
+  ["lab", "health", ["Медицинский лаборант", "Медициналық зертханашы", "Medical laboratory technician"], ["Сверить идентификатор образца с направлением", "Үлгі нөмірін жолдамамен салыстыру", "Match the sample ID with the request form"], ["Различать образцы только по очереди на столе", "Үлгілерді үстелдегі ретімен ғана ажырату", "Identify samples only by their order on the desk"]],
+  ["pediatrician", "health", ["Педиатр", "Педиатр", "Pediatrician"], ["Объяснить порядок осмотра ребёнку простыми словами", "Балаға тексеру тәртібін қарапайым тілмен түсіндіру", "Explain the exam to the child in simple words"], ["Говорить только со взрослым, игнорируя вопросы ребёнка", "Баланың сұрақтарын елемей тек ересекпен сөйлесу", "Speak only to the adult and ignore the child’s questions"]],
+  ["rehab", "health", ["Специалист по реабилитации", "Оңалту маманы", "Rehabilitation specialist"], ["Обсудить с человеком повседневную цель восстановления", "Адаммен күнделікті оңалту мақсатын талқылау", "Discuss an everyday recovery goal with the person"], ["Выбрать одинаковую цель для всех пациентов", "Барлық науқасқа бірдей мақсат таңдау", "Choose the same goal for every patient"]],
+  ["radiology", "health", ["Рентгенолаборант", "Рентген-зертханашы", "Radiology technologist"], ["Сверить данные направления перед исследованием", "Зерттеу алдында жолдама деректерін тексеру", "Verify the referral details before the exam"], ["Взять параметры из предыдущего направления", "Алдыңғы жолдаманың мәліметтерін алу", "Reuse details from a previous referral"]],
+  ["care", "health", ["Специалист по уходу", "Күтім көрсету маманы", "Care worker"], ["Уточнить, какая повседневная помощь нужна человеку", "Адамға күнделікті қандай көмек керегін нақтылау", "Ask what everyday support the person needs"], ["Самостоятельно решить всё за человека", "Адамның орнына бәрін өз бетімен шешу", "Make every decision for the person"]],
+  ["primary", "education", ["Учитель начальных классов", "Бастауыш сынып мұғалімі", "Primary school teacher"], ["Попросить ученика объяснить решение простыми словами", "Оқушыдан шешімін қарапайым тілмен түсіндіруді сұрау", "Ask a student to explain their answer simply"], ["Оценить понимание только по скорости ответа", "Түсінуді тек жауап жылдамдығымен бағалау", "Judge understanding only by answer speed"]],
+  ["math-teacher", "education", ["Учитель математики", "Математика мұғалімі", "Math teacher"], ["Предложить два способа проверки результата", "Нәтижені тексерудің екі тәсілін ұсыну", "Offer two ways to check the result"], ["Оценить только внешний вид записи", "Тек жазбаның сыртқы көрінісін бағалау", "Assess only how the work looks"]],
+  ["language-teacher", "education", ["Учитель языков", "Тіл пәнінің мұғалімі", "Language teacher"], ["Дать ученикам разыграть диалог в магазине", "Оқушыларға дүкендегі диалогті ойнауды ұсыну", "Have students act out a shop conversation"], ["Проверить разговорный навык только списком слов", "Сөйлеу дағдысын тек сөздер тізімімен тексеру", "Assess speaking only with a vocabulary list"]],
+  ["history-teacher", "education", ["Учитель истории", "Тарих мұғалімі", "History teacher"], ["Сравнить два источника об одном событии", "Бір оқиға туралы екі дереккөзді салыстыру", "Compare two sources about the same event"], ["Определить надёжность источника по размеру текста", "Дереккөз сенімділігін мәтін көлемімен анықтау", "Judge reliability by text length"]],
+  ["preschool", "education", ["Воспитатель детского сада", "Балабақша тәрбиешісі", "Preschool educator"], ["Организовать игру с понятной очередностью", "Кезегі түсінікті ойын ұйымдастыру", "Organize a game with clear turn-taking"], ["Дать всем детям разные непонятные правила", "Балаларға әртүрлі түсініксіз ереже беру", "Give each child different unclear rules"]],
+  ["psychologist", "education", ["Школьный психолог", "Мектеп психологі", "School psychologist"], ["Дать ученику время рассказать о ситуации своими словами", "Оқушыға жағдайды өз сөзімен айтуға уақыт беру", "Give the student time to describe the situation in their own words"], ["Сделать вывод по одному чужому рассказу", "Біреудің әңгімесімен ғана қорытынды жасау", "Draw a conclusion from one second-hand story"]],
+  ["speech", "education", ["Логопед", "Логопед", "Speech therapist"], ["Подобрать задание по наблюдаемой трудности речи", "Байқалған сөйлеу қиындығына сай тапсырма таңдау", "Choose an activity for the speech difficulty observed"], ["Выбрать упражнение только по яркости картинки", "Жаттығуды тек суреттің түсіне қарап таңдау", "Choose an exercise only for its colorful picture"]],
+  ["social", "education", ["Социальный работник", "Әлеуметтік қызметкер", "Social worker"], ["Уточнить потребности и доступные службы помощи", "Қажеттіліктер мен қолжетімді көмек қызметтерін анықтау", "Identify needs and available support services"], ["Направить всех людей в одну службу", "Барлығын бір қызметке жіберу", "Refer everyone to the same service"]],
+  ["civil", "engineering", ["Инженер-строитель", "Құрылыс инженері", "Civil engineer"], ["Сопоставить размеры на плане с условиями участка", "Жоспардағы өлшемдерді жер жағдайымен салыстыру", "Check plan dimensions against site conditions"], ["Начать работы по одному рисунку без размеров", "Өлшемсіз суретке қарап жұмысты бастау", "Start from a sketch with no measurements"]],
+  ["site", "engineering", ["Прораб", "Жұмыс өндіруші", "Site supervisor"], ["Согласовать порядок работ смежных бригад", "Бригадалардың жұмыс ретін келісу", "Coordinate the work sequence between crews"], ["Назначить всем один участок на одно время", "Барлық бригадаға бір уақытта бір аумақты беру", "Assign every crew to the same area at the same time"]],
+  ["quantity", "engineering", ["Сметчик", "Сметашы", "Cost estimator"], ["Сверить объёмы, единицы и цены в смете", "Сметадағы көлем, бірлік пен бағаны салыстыру", "Check quantities, units and prices in the estimate"], ["Сложить числа без учёта единиц", "Өлшем бірліктерін ескермей сандарды қосу", "Add figures without checking units"]],
+  ["survey", "engineering", ["Геодезист", "Геодезист", "Surveyor"], ["Повторить измерение контрольной точки", "Бақылау нүктесін қайта өлшеу", "Repeat the measurement of a control point"], ["Определить расстояние на глаз", "Қашықтықты көзбен шамалау", "Estimate the distance by sight"]],
+  ["mechanical", "engineering", ["Инженер-механик", "Инженер-механик", "Mechanical engineer"], ["Сопоставить нагрузку детали с её допустимыми параметрами", "Бөлшек жүктемесін рұқсат етілген параметрлермен салыстыру", "Compare the load with the part’s rated limits"], ["Выбрать деталь только по цвету", "Бөлшекті тек түсіне қарап таңдау", "Choose a part only by its color"]],
+  ["power", "engineering", ["Инженер-энергетик", "Энергетик инженер", "Power engineer"], ["Сравнить график потребления по часам", "Сағаттар бойынша энергия тұтыну кестесін салыстыру", "Compare hourly energy use"], ["Судить о пике по среднему за месяц", "Ең жоғары жүктемені айлық орташа мәнмен бағалау", "Infer peak demand from a monthly average"]],
+  ["automation", "engineering", ["Инженер по автоматизации", "Автоматтандыру инженері", "Automation engineer"], ["Проверить реакцию учебной модели на отказ датчика", "Оқу үлгісінің датчик істен шыққандағы әрекетін тексеру", "Test a training model’s response to sensor failure"], ["Испытать только нормальный режим", "Тек қалыпты режимді тексеру", "Test only normal operation"]],
+  ["process", "engineering", ["Инженер-технолог", "Инженер-технолог", "Process engineer"], ["Сравнить результат пробных партий при разных настройках", "Әртүрлі баптаудағы сынама партия нәтижелерін салыстыру", "Compare batches made with different settings"], ["Изменить все настройки сразу и забыть исходные", "Барлық баптауды бірден өзгертіп, бастапқы мәндерді жазбау", "Change all settings and forget the original values"]],
+  ["quality", "engineering", ["Инженер по качеству", "Сапа инженері", "Quality engineer"], ["Сравнить измерения выборки с допусками", "Іріктемедегі өлшемдерді рұқсат етілген шектермен салыстыру", "Compare sample measurements with tolerances"], ["Оценить партию по виду упаковки", "Партияны қаптаманың көрінісімен бағалау", "Judge the batch by its packaging"]],
+  ["safety", "engineering", ["Инженер по охране труда", "Еңбекті қорғау инженері", "Occupational safety specialist"], ["Выявить риски рабочего места до начала работ", "Жұмыс басталмай тұрып тәуекелдерді анықтау", "Identify workplace risks before work starts"], ["Рассмотреть риск только после инцидента", "Тәуекелді тек оқиғадан кейін қарастыру", "Review risks only after an incident"]],
+  ["geology", "engineering", ["Геолог", "Геолог", "Geologist"], ["Связать каждый образец с местом отбора", "Әр үлгіні алынған жерімен байланыстыру", "Record where each sample was collected"], ["Смешать образцы с разных участков", "Әртүрлі аумақтан алынған үлгілерді араластыру", "Mix samples from different sites"]],
+  ["mining", "engineering", ["Горный инженер", "Тау-кен инженері", "Mining engineer"], ["Сверить проектный маршрут с картой участка", "Жобалық бағытты учаске картасымен салыстыру", "Check the planned route against the site map"], ["Утвердить путь по одной фотографии", "Бағытты бір фотосурет бойынша бекіту", "Approve the route from a single photo"]],
+  ["welder", "trades", ["Сварщик", "Дәнекерлеуші", "Welder"], ["Сверить учебный образец шва с критериями качества", "Оқу дәнекер тігісін сапа өлшемдерімен салыстыру", "Check a practice weld against quality criteria"], ["Оценить шов только по блеску", "Тігісті тек жылтырымен бағалау", "Judge the weld only by its shine"]],
+  ["electrician", "trades", ["Электромонтажник", "Электр монтажшысы", "Electrician"], ["Сверить маркировку компонентов с учебной схемой", "Бөлшектердің таңбасын оқу сызбасымен салыстыру", "Match component labels to a training diagram"], ["Положиться только на цвет корпуса", "Тек қаптама түсіне сүйену", "Rely only on housing color"]],
+  ["plumber", "trades", ["Сантехник", "Сантехник", "Plumber"], ["Сверить диаметр соединителей на схеме макета", "Үлгі сызбасындағы жалғағыш диаметрлерін салыстыру", "Check connector diameters on a mock-up diagram"], ["Выбрать соединитель по длине коробки", "Жалғағышты қорап ұзындығы бойынша таңдау", "Choose a connector by box length"]],
+  ["carpenter", "trades", ["Столяр", "Ағаш ұстасы", "Carpenter"], ["Проверить размеры и прямые углы деревянной рамки", "Ағаш жақтаудың өлшемдері мен тік бұрыштарын тексеру", "Check a wooden frame’s dimensions and right angles"], ["Оценить прямоугольность только по цвету древесины", "Тік бұрышты тек ағаш түсімен бағалау", "Judge squareness from the wood color"]],
+  ["mason", "trades", ["Каменщик", "Тас қалаушы", "Bricklayer"], ["Проверить по схеме расположение рядов учебной кладки", "Оқу қалауындағы қатарларды сызбамен салыстыру", "Check the rows of a practice wall against the plan"], ["Учитывать только число кирпичей", "Тек кірпіш санын есептеу", "Consider only the number of bricks"]],
+  ["painter", "trades", ["Маляр", "Сырлаушы", "Painter and decorator"], ["Сравнить пробный цвет под освещением помещения", "Сынама түсті бөлменің жарығында салыстыру", "Compare a color sample under the room’s lighting"], ["Выбрать оттенок только по фото на телефоне", "Реңкті тек телефондағы фотомен таңдау", "Choose a shade from a phone photo alone"]],
+  ["turner", "trades", ["Токарь", "Токарь", "Lathe operator"], ["Сверить размеры готовой учебной детали с чертежом", "Дайын оқу бөлшегінің өлшемдерін сызбамен салыстыру", "Check the finished practice part against its drawing"], ["Оценить точность детали на глаз", "Бөлшек дәлдігін көзбен бағалау", "Estimate accuracy by sight"]],
+  ["cnc", "trades", ["Оператор станков с ЧПУ", "Сандық басқарылатын станок операторы", "CNC machine operator"], ["Проверить траекторию в симуляторе перед выпуском детали", "Бөлшек шығарылмас бұрын траекторияны симуляторда тексеру", "Verify the path in a simulator before production"], ["Пропустить проверку новой программы", "Жаңа бағдарламаның тексерісін өткізіп жіберу", "Skip validation of the new program"]],
+  ["repair", "trades", ["Слесарь-ремонтник", "Жөндеуші слесарь", "Maintenance mechanic"], ["Изучить журнал неисправностей перед выбором детали", "Бөлшек таңдау алдында ақаулар журналын қарау", "Read the fault log before selecting a replacement"], ["Заменить случайную деталь", "Кездейсоқ бөлшекті ауыстыру", "Replace a random part"]],
+  ["hvac", "trades", ["Техник по вентиляции", "Желдету жүйесінің технигі", "Ventilation technician"], ["Сравнить измерения в двух зонах здания", "Ғимараттың екі аймағындағы өлшемдерді салыстыру", "Compare measurements in two areas of the building"], ["Предположить одинаковый поток во всём здании", "Ауа ағыны барлық жерде бірдей деп болжау", "Assume airflow is the same everywhere"]],
+  ["auto", "trades", ["Автомеханик", "Автомеханик", "Automotive mechanic"], ["Сопоставить жалобы водителя с результатом диагностики", "Жүргізуші шағымын диагностика нәтижесімен салыстыру", "Compare the driver's report with diagnostic findings"], ["Сразу заменить самую дорогую деталь", "Ең қымбат бөлшекті бірден ауыстыру", "Immediately replace the most expensive part"]],
+  ["tailor", "trades", ["Портной", "Тігінші", "Tailor"], ["Сверить мерки с выкройкой до раскроя", "Пішу алдында өлшемдерді үлгімен салыстыру", "Check measurements against the pattern before cutting"], ["Выбрать размер по цвету ткани", "Өлшемді матаның түсіне қарап таңдау", "Choose a size based on fabric color"]],
+  ["driver", "transport", ["Водитель легкового автомобиля", "Жеңіл көлік жүргізушісі", "Car driver"], ["Учесть дорожные ограничения при планировании поездки", "Сапарды жоспарлағанда жол шектеулерін ескеру", "Consider road restrictions when planning the trip"], ["Выбрать путь только по прямому расстоянию", "Бағытты тек түзу қашықтықпен таңдау", "Choose a route using straight-line distance alone"]],
+  ["truck", "transport", ["Водитель грузовика", "Жүк көлігінің жүргізушісі", "Truck driver"], ["Сверить габариты груза с ограничениями маршрута", "Жүк өлшемдерін бағыттағы шектеулермен салыстыру", "Check cargo dimensions against route restrictions"], ["Выбрать дорогу только по цене топлива", "Жолды тек отын бағасына қарап таңдау", "Choose the road solely by fuel cost"]],
+  ["bus", "transport", ["Водитель автобуса", "Автобус жүргізушісі", "Bus driver"], ["Сверить остановки с действующим маршрутом", "Аялдамаларды қолданыстағы бағытпен салыстыру", "Check stops against the current route"], ["Полагаться на старую схему", "Ескі сызбаға ғана сүйену", "Rely on an old route map"]],
+  ["dispatcher", "transport", ["Транспортный диспетчер", "Көлік диспетчері", "Transport dispatcher"], ["Передать обновлённое время всем участникам рейса", "Жаңартылған уақытты рейске қатысушыларға хабарлау", "Share the revised time with everyone involved in the trip"], ["Отметить изменение только в личном блокноте", "Өзгерісті жеке дәптерде ғана белгілеу", "Record the change only in a personal notebook"]],
+  ["warehouse", "transport", ["Кладовщик", "Қоймашы", "Warehouse clerk"], ["Сверить количество товара с накладной при приёме", "Қабылдау кезінде тауар санын жүкқұжатпен салыстыру", "Check received quantities against the delivery note"], ["Засчитать все коробки как одинаковые", "Қораптардың бәрін бірдей деп есептеу", "Treat every box as identical"]],
+  ["courier", "transport", ["Курьер", "Курьер", "Courier"], ["Сопоставить адрес получателя с номером заказа", "Алушы мекенжайын тапсырыс нөмірімен салыстыру", "Match the recipient’s address with the order number"], ["Ориентироваться только по имени получателя", "Тек алушының атына сүйену", "Rely only on the recipient’s first name"]],
+  ["rail", "transport", ["Машинист поезда", "Пойыз машинисі", "Train driver"], ["Сопоставить учебное расписание с указаниями диспетчера", "Оқу кестесін диспетчер нұсқауларымен салыстыру", "Compare a training timetable with dispatcher instructions"], ["Использовать вчерашнее расписание без сверки", "Кешегі кестені тексермей қолдану", "Use yesterday’s timetable without checking"]],
+  ["flight", "transport", ["Бортпроводник", "Бортсерік", "Flight attendant"], ["Проверить доступность прохода в учебном салоне", "Оқу салонындағы өткелдің ашықтығын тексеру", "Check that aisles are clear in a training cabin"], ["Считать проход свободным по схеме кресел", "Өткелді орындық сызбасына қарап бос деу", "Assume an aisle is clear from the seating chart"]],
+  ["freight", "transport", ["Экспедитор", "Экспедитор", "Freight forwarder"], ["Сверить количество мест и документы перед отправкой", "Жөнелту алдында жүк орындары мен құжаттарды салыстыру", "Check package counts and documents before dispatch"], ["Оформить отправку только по устному описанию", "Жүкті тек ауызша сипаттама бойынша рәсімдеу", "Arrange shipping based only on a verbal description"]],
+  ["accountant", "business", ["Бухгалтер", "Бухгалтер", "Accountant"], ["Сверить суммы операций с первичными документами", "Операция сомаларын бастапқы құжаттармен салыстыру", "Reconcile transaction amounts with source documents"], ["Округлить все разные суммы до одного числа", "Әртүрлі сомаларды бір санға дөңгелектеу", "Round different amounts to the same number"]],
+  ["economist", "business", ["Экономист", "Экономист", "Economist"], ["Сравнить два сценария по одному набору показателей", "Екі сценарийді бірдей көрсеткіштермен салыстыру", "Compare two scenarios using the same indicators"], ["Выбрать сценарий по названию", "Сценарийді атауына қарап таңдау", "Choose a scenario by its name"]],
+  ["finance", "business", ["Финансовый аналитик", "Қаржы талдаушысы", "Financial analyst"], ["Разделить разовые и регулярные расходы", "Бір реттік және тұрақты шығындарды бөлу", "Separate one-off and recurring expenses"], ["Считать все расходы ежемесячными", "Барлық шығынды ай сайынғы деп санау", "Treat all expenses as monthly"]],
+  ["auditor", "business", ["Аудитор", "Аудитор", "Auditor"], ["Сопоставить выборку операций с подтверждающими документами", "Операциялар іріктемесін растаушы құжаттармен салыстыру", "Match a sample of transactions to supporting records"], ["Принять итоговую сумму без проверки", "Жалпы соманы тексерусіз қабылдау", "Accept the total without checking"]],
+  ["hr", "business", ["HR-специалист", "Персонал жөніндегі маман", "HR specialist"], ["Сравнить кандидатов по критериям вакансии", "Үміткерлерді бос орын талаптарымен салыстыру", "Compare candidates against the job criteria"], ["Выбрать кандидата по оформлению фотографии", "Үміткерді фото безендірілуіне қарап таңдау", "Choose based on the profile photo"]],
+  ["sales", "business", ["Менеджер по продажам", "Сату менеджері", "Sales manager"], ["Уточнить задачу клиента до предложения товара", "Тауар ұсынар алдында клиенттің қажеттілігін анықтау", "Ask what the customer needs before suggesting a product"], ["Предложить всем самый дорогой вариант", "Барлығына ең қымбат нұсқаны ұсыну", "Offer everyone the most expensive option"]],
+  ["procurement", "business", ["Специалист по закупкам", "Сатып алу жөніндегі маман", "Procurement specialist"], ["Сравнить предложения по цене, сроку и условиям", "Ұсыныстарды баға, мерзім және шарт бойынша салыстыру", "Compare price, lead time and terms"], ["Сравнить только размер скидки", "Тек жеңілдік мөлшерін салыстыру", "Compare only the discount"]],
+  ["project", "business", ["Руководитель проекта", "Жоба жетекшісі", "Project manager"], ["Уточнить ответственного и срок по каждой задаче", "Әр тапсырманың жауаптысын және мерзімін белгілеу", "Assign an owner and deadline to each task"], ["Назначить только дату финала", "Тек соңғы күнді белгілеу", "Set only the final date"]],
+  ["manager", "business", ["Руководитель организации", "Ұйым басшысы", "Organization director"], ["Распределить ответственность за работу подразделений", "Бөлімдердің жұмысына жауапкершілікті бөлу", "Assign responsibility for departments’ work"], ["Поручить одну задачу всем без ответственного", "Бір тапсырманы жауапты адамсыз бәріне беру", "Give everyone the same task with no owner"]],
+  ["lawyer", "business", ["Юрист", "Заңгер", "Lawyer"], ["Сверить обе версии договора перед обсуждением изменений", "Өзгерістерді талқыламас бұрын шарттың екі нұсқасын салыстыру", "Compare both contract versions before discussing changes"], ["Выбрать версию по длине файла", "Нұсқаны файл ұзындығымен таңдау", "Choose a version based on file length"]],
+  ["office", "business", ["Офис-администратор", "Кеңсе әкімшісі", "Office administrator"], ["Проверить доступность кабинета и время участников", "Бөлме мен қатысушылардың уақытын тексеру", "Check the room and participants’ availability"], ["Забронировать кабинет без сверки расписания", "Кестені тексермей бөлме брондау", "Book a room without checking the schedule"]],
+  ["graphic", "creative", ["Графический дизайнер", "Графикалық дизайнер", "Graphic designer"], ["Проверить читаемость афиши издалека", "Афишаның алыстан оқылуын тексеру", "Check whether a poster is readable from a distance"], ["Оценить только число цветов", "Тек түстер санын бағалау", "Judge only the number of colors"]],
+  ["editor", "creative", ["Редактор", "Редактор", "Editor"], ["Сверить имена, даты и смысл заголовка с текстом", "Аттарды, күндерді және тақырып мағынасын мәтінмен тексеру", "Check names, dates and headline against the text"], ["Выбрать заголовок только по длине", "Тақырыпты тек ұзындығына қарап таңдау", "Choose the headline based only on length"]],
+  ["translator", "creative", ["Переводчик", "Аудармашы", "Translator"], ["Уточнить значение термина по контексту", "Терминнің мағынасын мәнмәтін бойынша анықтау", "Check the meaning of a term in context"], ["Всегда брать первое значение из словаря", "Әрдайым сөздіктегі бірінші мағынаны алу", "Always use the first dictionary meaning"]],
+  ["video", "creative", ["Видеомонтажёр", "Бейнемонтаж маманы", "Video editor"], ["Проверить, что кадры и звук передают один смысл", "Кадрлар мен дыбыстың бір мағына беретініне көз жеткізу", "Check that visuals and audio tell the same story"], ["Сократить ролик случайными вырезками", "Бейнені кездейсоқ үзінділерді қиып қысқарту", "Shorten the video using random cuts"]],
+  ["photo", "creative", ["Фотограф", "Фотограф", "Photographer"], ["Сделать пробный кадр и проверить свет на лице", "Сынама сурет түсіріп, бетке түскен жарықты тексеру", "Take a test shot and check the light on the face"], ["Смотреть только на цвет рамки", "Тек жақтау түсіне қарау", "Look only at the color of the frame"]],
+  ["smm", "creative", ["SMM-специалист", "SMM маманы", "Social media specialist"], ["Сравнить публикации по цели и реакции аудитории", "Жарияланымдарды мақсаты мен аудитория реакциясы бойынша салыстыру", "Compare posts by their purpose and audience response"], ["Оценить любую публикацию только по числу лайков", "Кез келген жарияланымды тек лайк санымен бағалау", "Judge every post only by its likes"]],
+  ["marketing", "creative", ["Маркетолог", "Маркетолог", "Marketing specialist"], ["Сравнить, сколько людей выполнили нужное действие", "Қажетті әрекетті неше адам жасағанын салыстыру", "Compare how many people took the intended action"], ["Сравнить кампании только по числу показов", "Науқандарды тек көрсетілім санымен салыстыру", "Compare campaigns only by impressions"]],
+  ["pr", "creative", ["PR-специалист", "Қоғаммен байланыс маманы", "PR specialist"], ["Проверить факты и контакты перед рассылкой новости", "Жаңалық таратар алдында деректер мен байланыстарды тексеру", "Verify facts and contacts before releasing a statement"], ["Разослать неподтверждённый черновик", "Расталмаған нобайды тарату", "Send out an unverified draft"]],
+  ["interior", "creative", ["Дизайнер интерьера", "Интерьер дизайнері", "Interior designer"], ["Проверить, можно ли открыть двери при новой расстановке", "Жаңа орналастыруда есіктер ашылатынын тексеру", "Check whether doors can open after rearranging the room"], ["Оценить план только по цвету стен", "Жоспарды тек қабырға түсімен бағалау", "Judge the layout only by the wall color"]],
+  ["sound", "creative", ["Звукорежиссёр", "Дыбыс режиссері", "Sound engineer"], ["Проверить разборчивость речи с места зрителя", "Көрермен орнынан сөздің анық естілуін тексеру", "Check speech clarity from the audience area"], ["Ориентироваться только на громкость у пульта", "Тек пульт жанындағы дыбыс деңгейіне сүйену", "Judge the sound only from the mixing desk"]],
+  ["agronomist", "services", ["Агроном", "Агроном", "Agronomist"], ["Сравнить состояние растений на нескольких участках", "Бірнеше телімдегі өсімдік жағдайын салыстыру", "Compare plant condition across several plots"], ["Судить обо всём поле по одному растению", "Бүкіл алқапты бір өсімдікпен бағалау", "Judge the entire field from one plant"]],
+  ["vet", "services", ["Ветеринарный врач", "Ветеринар дәрігер", "Veterinarian"], ["Уточнить историю наблюдений у владельца животного", "Жануар иесінен бақылау тарихын сұрау", "Ask the animal’s owner about previous observations"], ["Сделать вывод только по породе", "Тек тұқымына қарап қорытынды жасау", "Draw a conclusion based only on breed"]],
+  ["tractor", "services", ["Тракторист-машинист", "Тракторшы-машинист", "Tractor operator"], ["Сопоставить карту задания с границами поля", "Тапсырма картасын егістік шекарасымен салыстыру", "Match the work map to the field boundaries"], ["Использовать границы соседнего участка", "Көрші телімнің шекарасын қолдану", "Use the neighboring plot’s boundaries"]],
+  ["livestock", "services", ["Зоотехник", "Зоотехник", "Livestock specialist"], ["Сопоставить учёт кормов с наблюдениями по группам животных", "Жем есебін жануарлар топтары бойынша бақылаумен салыстыру", "Compare feed records with observations by animal group"], ["Считать все группы одинаковыми", "Барлық топты бірдей деп санау", "Assume every group is identical"]],
+  ["cook", "services", ["Повар", "Аспаз", "Cook"], ["Пересчитать продукты под нужное количество порций", "Өнім мөлшерін қажетті порция санына қайта есептеу", "Scale ingredient amounts to the required servings"], ["Изменить число порций только в заголовке", "Порция санын тек тақырыпта өзгерту", "Change the serving count only in the heading"]],
+  ["baker", "services", ["Пекарь", "Наубайшы", "Baker"], ["Подписать время замеса для каждой пробной партии", "Әр сынама партияның илеу уақытын белгілеу", "Label the mixing time for each test batch"], ["Перепутать ярлыки партий после выпечки", "Пісіргеннен кейін партия белгілерін шатастыру", "Mix up the batch labels after baking"]],
+  ["retail", "services", ["Продавец-консультант", "Сатушы-кеңесші", "Retail sales assistant"], ["Предложить варианты с учётом бюджета покупателя", "Сатып алушының бюджетін ескеріп нұсқа ұсыну", "Offer options within the customer’s budget"], ["Показать только самый дорогой товар", "Тек ең қымбат тауарды көрсету", "Show only the most expensive item"]],
+  ["guard", "services", ["Охранник", "Күзетші", "Security guard"], ["Сверить данные посетителя с правилами пропуска", "Келуші деректерін кіру тәртібімен салыстыру", "Check visitor information against entry rules"], ["Разрешить вход только по знакомому лицу", "Таныс жүзге қарап рұқсат беру", "Approve entry based just on a familiar face"]],
+  ["cleaner", "services", ["Уборщик помещений", "Үй-жайды тазалаушы", "Cleaner"], ["Составить график с учётом посещаемости помещений", "Бөлмелердің пайдаланылу уақытына сай кесте жасау", "Schedule cleaning around room usage"], ["Начинать во всех помещениях в самый загруженный час", "Барлық бөлмені ең қарбалас уақытта жинау", "Start cleaning every room at its busiest time"]],
+  ["laborer", "services", ["Разнорабочий", "Қосалқы жұмысшы", "General laborer"], ["Уточнить порядок задач и место для материалов", "Тапсырмалар реті мен материал орнын нақтылау", "Confirm task order and where materials go"], ["Сложить весь материал в проходе", "Барлық материалды өткелде жинау", "Stack all materials in the walkway"]]
+];
+
+const baseProfessions = {
+  logistics: {
+    title: 'Логист', icon: '🚚', field: 'Логистика',
+    intro: 'Спланируй доставку по городу и уложись в сроки.',
+    skill: 'Планирование маршрута с учётом времени и приоритетов'
+  },
+  testing: {
+    title: 'Тестировщик ПО', icon: '🔍', field: 'Информационные технологии',
+    intro: 'Проверь школьную форму записи и найди ошибки.',
+    skill: 'Сравнение ожидаемого и фактического поведения программы'
+  },
+  design: {
+    title: 'Дизайнер интерфейсов', icon: '✏️', field: 'Дизайн',
+    intro: 'Собери экран расписания для ученика, который ищет следующий урок.',
+    skill: 'Расстановка приоритетов в интерфейсе под задачу пользователя'
+  },
+  journalism: {
+    title: 'Журналист', icon: '🎙️', field: 'Медиа',
+    intro: 'Проверь новость о школьной ярмарке перед публикацией.',
+    skill: 'Проверка источников и формулирование подтверждённых фактов'
+  },
+  architecture: {
+    title: 'Архитектор', icon: '📐', field: 'Проектирование',
+    intro: 'Выбери план школьной читальной зоны с учётом проходов.',
+    skill: 'Проверка проекта по размерам и требованиям заказчика'
+  },
+  data: {
+    title: 'Аналитик данных', icon: '📊', field: 'Информационные технологии',
+    intro: 'Разберись, какой кружок набрал больше всего заявок.',
+    skill: 'Сравнение исходных данных и проверка выводов'
+  },
+  ecology: {
+    title: 'Эколог', icon: '🌱', field: 'Окружающая среда',
+    intro: 'Разберись, где во дворе школы скапливается больше мусора.',
+    skill: 'Планирование наблюдений и оценка изменений по измерениям'
+  },
+  events: {
+    title: 'Организатор мероприятий', icon: '🎤', field: 'Управление',
+    intro: 'Составь программу школьного концерта и уложись в бюджет.',
+    skill: 'Учёт бюджета, времени и последовательности работ'
+  }
+};
+
+const baseStops = ['Склад', 'Школа', 'Библиотека', 'Дом культуры'];
+const deadlines = [0, 11, 24, 31];
+const travel = [[0,8,5,13],[8,0,10,9],[5,10,0,7],[13,9,7,0]];
+const baseChecks = [
+  ['Имя пустое, класс выбран', 'Появилось сообщение «Вы записаны»', true],
+  ['Имя введено, класс выбран', 'Появилось сообщение «Вы записаны»', false],
+  ['Имя введено, класс не выбран', 'Появилось сообщение «Выберите класс»', false],
+  ['В поле имени только пробелы, класс выбран', 'Появилось сообщение «Вы записаны»', true]
+];
+// У каждой пробы своя ситуация, решения и пояснения к ним.
+const baseCases = {
+  journalism: {
+    brief: 'В школьном чате пишут, что ярмарка переносится на субботу. В старой афише указана пятница. Редакция школьных новостей ждёт твою заметку.',
+    steps: [
+      ['Как проверить дату?', ['Посчитать, сколько раз сообщение переслали', 'Связаться с организатором и попросить обновлённую афишу', 'Выбрать дату из старой афиши'], 1, 'Организатор может подтвердить актуальное расписание.'],
+      ['Организатор подтвердил субботу, точное время ещё согласуют. Что опубликуешь?', ['«Ярмарка пройдёт в субботу. Время сообщим после подтверждения»', '«В субботу в 10:00 состоится ярмарка»', '«Известны все подробности ярмарки»'], 0, 'Публикуем подтверждённую дату и честно сообщаем статус времени.']
+    ]
+  },
+  architecture: {
+    brief: 'Вдоль стены длиной 4 м нужно разместить шкаф шириной 1,2 м и рабочую зону шириной 1,6 м. По заданию школы между ними нужен свободный проход шириной минимум 1 м.',
+    steps: [
+      ['Сколько места останется для прохода?', ['0,8 м', '1,2 м', '1,6 м'], 1, '4 − 1,2 − 1,6 = 1,2 м. Требование выполнено.'],
+      ['Шкаф заменили на модель шириной 1,6 м. Как сохранить проход?', ['Оставить рабочую зону шириной 1,6 м', 'Поставить дополнительный стеллаж в проходе', 'Уменьшить ширину рабочей зоны до 1,4 м'], 2, '4 − 1,6 − 1,4 = 1 м. Новый план соответствует заданию.']
+    ]
+  },
+  data: {
+    brief: 'В школьном опросе каждый ученик выбрал один кружок. В 9 классе из 30 участников робототехнику выбрали 12, волейбол — 10, дизайн — 8. В 10 классе из 20 участников робототехнику выбрали 5, волейбол — 9, дизайн — 6.',
+    steps: [
+      ['Какой кружок собрал больше всего голосов по двум классам вместе?', ['Волейбол', 'Робототехника', 'Дизайн'], 0, 'Волейбол набрал 19 голосов, робототехника — 17, дизайн — 14.'],
+      ['В каком классе выше доля тех, кто выбрал волейбол?', ['В 9 классе', 'В 10 классе', 'Доли равны'], 1, 'В 9 классе 10 из 30 — около 33%, в 10 классе 9 из 20 — 45%.']
+    ]
+  },
+  ecology: {
+    brief: 'Команда измерила количество мусора на одинаковых по площади участках школьного двора. За пять учебных дней у входа насчитали 26 предметов, у спортплощадки — 11, у зоны отдыха — 17.',
+    steps: [
+      ['Где по итогам наблюдения стоит в первую очередь попробовать поставить дополнительную урну?', ['У спортплощадки', 'У зоны отдыха', 'У входа'], 2, 'На участке у входа команда насчитала больше всего мусора.'],
+      ['Как проверить, помогла ли урна?', ['Повторить подсчёт на тех же участках за пять сопоставимых учебных дней', 'Посчитать мусор в одном новом месте', 'Спросить одного ученика, понравилась ли ему урна'], 0, 'Сопоставимые наблюдения до и после помогут увидеть изменение.']
+    ]
+  },
+  events: {
+    brief: 'На школьный концерт есть 25 минут и 20 000 ₸. Аренда микрофонов обязательна и стоит 9 000 ₸. Печать афиш стоит 4 000 ₸, оформление сцены — 8 000 ₸.',
+    steps: [
+      ['Какие расходы укладываются в бюджет?', ['Микрофоны, афиши и оформление', 'Микрофоны и оформление', 'Афиши и оформление'], 1, 'Микрофоны и оформление стоят 17 000 ₸. Все три позиции обойдутся в 21 000 ₸.'],
+      ['Открытие займёт 3 минуты, два номера по 8 минут, финал 4 минуты. Сколько времени останется на все переходы между номерами?', ['4 минуты', '1 минута', '2 минуты'], 2, '25 − (3 + 8 + 8 + 4) = 2 минуты на переходы.']
+    ]
+  }
+};
+
+const interests = ['Хочу попробовать ещё', 'Пока не уверен(а)', 'Мне интереснее другая профессия'];
+
+const baseDailyChallenges = [
+  ['logistics', 'Срочная доставка', 'Курьер выезжает в 09:00. До школы ехать 8 минут, до библиотеки — 5 минут. От библиотеки до школы — 10 минут. Передача занимает 2 минуты. Школа ждёт заказ до 09:11.', 'Куда отправить курьера первым?', ['В школу', 'В библиотеку', 'Порядок не важен'], 0, 'Если сначала ехать в школу, заказ передадут в 09:10. Через библиотеку курьер успеет только к 09:19.'],
+  ['testing', 'Проверка границы', 'Форма принимает возраст от 14 до 17 лет включительно. Ты хочешь проверить границы и соседние значения.', 'Какой набор возрастов выбрать?', ['14, 15, 16, 17', '13, 14, 17, 18', '12, 15, 16, 20'], 1, '13 и 18 должны отклоняться, а 14 и 17 — приниматься.'],
+  ['design', 'Сообщение об ошибке', 'Ученик пытается отправить форму записи, но забывает выбрать класс.', 'Какое сообщение быстрее поможет исправить ошибку?', ['«Ошибка 401»', '«Что-то пошло не так»', '«Выбери класс» рядом с полем класса'], 2, 'Конкретное сообщение рядом с нужным полем объясняет, что сделать дальше.'],
+  ['journalism', 'Цитата для школьных новостей', 'Ты записал интервью о волонтёрской акции. Одно предложение плохо слышно, и ты не уверен в двух словах.', 'Как поступить с цитатой?', ['Уточнить формулировку у собеседника', 'Дописать слова по смыслу и поставить кавычки', 'Взять похожую фразу из другого интервью'], 0, 'Прямую цитату важно передать точно. Собеседник может подтвердить формулировку.'],
+  ['architecture', 'Полка для читальной зоны', 'На стене свободно 230 см. Проект предусматривает две полки по 90 см и промежуток между ними 30 см.', 'Сколько места останется по краям суммарно?', ['10 см', '20 см', '50 см'], 1, '230 − 90 − 90 − 30 = 20 см. При симметричной установке останется по 10 см с каждой стороны.'],
+  ['data', 'Посещаемость кружка', 'На первое занятие пришли 12 из 20 записавшихся, на второе — 15 из 30.', 'На каком занятии выше доля пришедших?', ['На втором', 'Доля одинаковая', 'На первом'], 2, '12 из 20 — 60%, а 15 из 30 — 50%. Число участников и их доля отвечают на разные вопросы.'],
+  ['ecology', 'Расход бумаги', 'До введения двусторонней печати класс использовал 160 листов за неделю. После изменения расход составил 120 листов при сопоставимом объёме работы.', 'На сколько процентов снизился расход?', ['На 25%', 'На 33%', 'На 40%'], 0, 'Сэкономили 40 листов. 40 ÷ 160 × 100 = 25%.'],
+  ['events', 'Замена номера', 'В программе есть 6 минут на выступление. Новому номеру нужно 4 минуты, а подготовка сцены занимает ещё 3 минуты.', 'На сколько минут нужно сократить номер или подготовку?', ['На 2 минуты', 'На 1 минуту', 'Сокращать ничего не нужно'], 1, '4 + 3 = 7 минут, а свободно 6. Нужно освободить одну минуту.'],
+  ['logistics', 'Погрузка перед рейсом', 'Рейс начинается в 10:30. Погрузка занимает 12 минут, проверка заказа после погрузки — 5 минут.', 'Когда начать самое позднее?', ['В 10:18', 'В 10:13', 'В 10:08'], 1, 'На подготовку нужно 17 минут. 10:30 − 17 минут = 10:13.'],
+  ['testing', 'Двойное нажатие', 'После регистрации участнику пришло два подтверждения. В списке он тоже появился дважды.', 'Какую проверку провести первой?', ['Два раза быстро нажать «Записаться» и проверить список', 'Изменить цвет кнопки', 'Открыть форму и не отправлять её'], 0, 'Повторное нажатие помогает проверить, создаёт ли форма дубликаты.'],
+  ['design', 'Расписание на телефоне', 'На узком экране расписания время урока уходит за правый край.', 'Как изменить экран?', ['Уменьшить шрифт до минимума', 'Оставить горизонтальную прокрутку для каждого урока', 'Расположить время и кабинет отдельной строкой под названием урока'], 2, 'Две строки позволяют оставить информацию на экране и сохранить читаемый размер текста.'],
+  ['journalism', 'Подпись к фотографии', 'На фотографии трое ребят стоят с дипломами. Ты знаешь название конкурса, но пока не знаешь их места.', 'Что можно написать в подписи после проверки, что это участники конкурса?', ['«Наши ученики заняли первые три места»', '«Участники школьного конкурса с дипломами»', '«Все получили дипломы за первое место»'], 1, 'Подпись описывает подтверждённое. Места можно добавить после проверки итогового протокола.'],
+  ['architecture', 'Масштаб на плане', 'По условию 1 см на плане соответствует 50 см в комнате. На плане стена длиной 8 см.', 'Какова длина стены в комнате?', ['4 м', '8 м', '40 м'], 0, '8 × 50 = 400 см, то есть 4 м.'],
+  ['data', 'Необычный результат', 'В таблице записано время пяти участников в минутах: 8, 9, 10, 11 и 100. Последний результат сильно отличается.', 'Что сделать перед выводом об обычном времени?', ['Сразу удалить 100', 'Считать, что все тратят около 100 минут', 'Проверить исходную запись и сравнить среднее с медианой'], 2, 'Необычное число может быть и ошибкой, и реальным результатом. Медиана 10 минут помогает описать типичное наблюдение.'],
+  ['ecology', 'Сравнение двух участков', 'На первом участке 100 м² нашли 10 предметов мусора, на втором участке 50 м² — 8.', 'Где выше количество мусора на квадратный метр?', ['На первом', 'На втором', 'Одинаково'], 1, '10 ÷ 100 = 0,10 предмета на квадратный метр, а 8 ÷ 50 = 0,16.'],
+  ['events', 'Репетиции перед концертом', 'Три команды репетируют по 8 минут. Между соседними командами нужно по 3 минуты на смену реквизита.', 'Сколько времени выделить на весь блок?', ['30 минут', '24 минуты', '33 минуты'], 0, 'Три репетиции займут 24 минуты. Два перехода добавят ещё 6 минут.']
+];
+
+const translations = {
+  "Каталог профессий": ["Мамандықтар каталогы", "Career catalog"],
+  "Поиск профессии": ["Мамандық іздеу", "Search careers"],
+  "Все сферы": ["Барлық салалар", "All fields"],
+  "Сфера": ["Сала", "Field"],
+  "Найдено: {0} из {1}": ["Табылды: {1} мамандықтың {0}-і", "Found: {0} of {1}"],
+  "По этому запросу ничего не найдено.": ["Бұл сұрау бойынша мамандық табылмады.", "No careers match your search."],
+  "Показать ещё": ["Тағы көрсету", "Show more"],
+  "Короткая профпроба": ["Қысқа кәсіби сынама", "Quick career activity"],
+  "Какое действие больше соответствует работе специалиста?": ["Қай әрекет маманның жұмысына көбірек сәйкес келеді?", "Which action best fits the specialist’s work?"],
+
+  "Логист": ["Логист", "Logistics specialist"],
+  "Логистика": ["Логистика", "Logistics"],
+  "Спланируй доставку по городу и уложись в сроки.": ["Қала бойынша жеткізу бағытын жоспарлап, тапсырыстарды уақытында жеткіз.", "Plan deliveries across the city and meet the deadlines."],
+  "Планирование маршрута с учётом времени и приоритетов": ["Уақыт пен басымдықтарды ескеріп, бағыт жоспарлау", "Planning a route around time and priorities"],
+  "Тестировщик ПО": ["Бағдарламалық жасақтаманы тестілеуші", "Software tester"],
+  "Информационные технологии": ["Ақпараттық технологиялар", "Information technology"],
+  "Проверь школьную форму записи и найди ошибки.": ["Мектептің тіркелу формасын тексеріп, қателерді тап.", "Test a school sign-up form and find the bugs."],
+  "Сравнение ожидаемого и фактического поведения программы": ["Бағдарламаның күтілетін және нақты әрекетін салыстыру", "Comparing expected and actual software behavior"],
+  "Дизайнер интерфейсов": ["Интерфейс дизайнері", "Interface designer"],
+  "Дизайн": ["Дизайн", "Design"],
+  "Собери экран расписания для ученика, который ищет следующий урок.": ["Келесі сабақты іздеген оқушыға сабақ кестесінің экранын құрастыр.", "Design a timetable screen for a student looking for their next class."],
+  "Расстановка приоритетов в интерфейсе под задачу пользователя": ["Пайдаланушының міндетіне сай интерфейстегі басымдықтарды анықтау", "Prioritizing information for the user's task"],
+  "Журналист": ["Журналист", "Journalist"],
+  "Медиа": ["Медиа", "Media"],
+  "Проверь новость о школьной ярмарке перед публикацией.": ["Мектеп жәрмеңкесі туралы жаңалықты жарияламас бұрын тексер.", "Verify a story about the school fair before publishing it."],
+  "Проверка источников и формулирование подтверждённых фактов": ["Дереккөздерді тексеру және расталған мәліметтерді баяндау", "Checking sources and reporting verified facts"],
+  "Архитектор": ["Сәулетші", "Architect"],
+  "Проектирование": ["Жобалау", "Planning and design"],
+  "Выбери план школьной читальной зоны с учётом проходов.": ["Өтетін жолдарды ескере отырып, мектептің оқу аймағының жоспарын таңда.", "Choose a layout for the school reading area that leaves enough space to walk through."],
+  "Проверка проекта по размерам и требованиям заказчика": ["Жобаның өлшемдері мен тапсырыс беруші талаптарына сәйкестігін тексеру", "Checking dimensions and client requirements"],
+  "Аналитик данных": ["Деректер талдаушысы", "Data analyst"],
+  "Разберись, какой кружок набрал больше всего заявок.": ["Қай үйірмеге көбірек өтінім түскенін анықта.", "Find out which club received the most sign-ups."],
+  "Сравнение исходных данных и проверка выводов": ["Бастапқы деректерді салыстыру және қорытындыларды тексеру", "Comparing source data and checking conclusions"],
+  "Эколог": ["Эколог", "Environmental specialist"],
+  "Окружающая среда": ["Қоршаған орта", "Environment"],
+  "Разберись, где во дворе школы скапливается больше мусора.": ["Мектеп ауласының қай жерінде қоқыс көбірек жиналатынын анықта.", "Find where the most litter builds up in the schoolyard."],
+  "Планирование наблюдений и оценка изменений по измерениям": ["Бақылауды жоспарлау және өзгерістерді өлшеу арқылы бағалау", "Planning observations and measuring change"],
+  "Организатор мероприятий": ["Іс-шара ұйымдастырушысы", "Event organizer"],
+  "Управление": ["Басқару", "Management"],
+  "Составь программу школьного концерта и уложись в бюджет.": ["Мектеп концертінің бағдарламасын құрып, бюджетке сыйдыр.", "Plan a school concert within budget."],
+  "Учёт бюджета, времени и последовательности работ": ["Бюджетті, уақытты және жұмыс ретін ескеру", "Managing budget, timing and task order"],
+  "Склад": ["Қойма", "Warehouse"],
+  "Школа": ["Мектеп", "School"],
+  "Библиотека": ["Кітапхана", "Library"],
+  "Дом культуры": ["Мәдениет үйі", "Community center"],
+  "Имя пустое, класс выбран": ["Аты жазылмаған, сынып таңдалған", "Name is blank, class is selected"],
+  "Появилось сообщение «Вы записаны»": ["«Тіркелдіңіз» деген хабарлама шықты", "The form said “You’re signed up”"],
+  "Имя введено, класс выбран": ["Аты жазылған, сынып таңдалған", "Name is entered, class is selected"],
+  "Имя введено, класс не выбран": ["Аты жазылған, сынып таңдалмаған", "Name is entered, class is not selected"],
+  "Появилось сообщение «Выберите класс»": ["«Сыныпты таңдаңыз» деген хабарлама шықты", "The form said “Select a class”"],
+  "В поле имени только пробелы, класс выбран": ["Атының орнына бос орындар ғана енгізілген, сынып таңдалған", "The name contains only spaces, class is selected"],
+  "В школьном чате пишут, что ярмарка переносится на субботу. В старой афише указана пятница. Редакция школьных новостей ждёт твою заметку.": ["Мектеп чатында жәрмеңкенің сенбіге ауысқаны жазылған. Ескі афишада жұма деп көрсетілген. Мектеп жаңалықтарының редакциясы сенің хабарыңды күтіп отыр.", "The school chat says the fair has moved to Saturday. An older poster says Friday. The school news team is waiting for your story."],
+  "Как проверить дату?": ["Күнін қалай тексересің?", "How would you verify the date?"],
+  "Посчитать, сколько раз сообщение переслали": ["Хабарламаның неше рет жіберілгенін санау", "Count how many times the message was forwarded"],
+  "Связаться с организатором и попросить обновлённую афишу": ["Ұйымдастырушыға хабарласып, жаңартылған афишаны сұрау", "Contact the organizer and ask for the updated poster"],
+  "Выбрать дату из старой афиши": ["Ескі афишадағы күнді таңдау", "Use the date on the old poster"],
+  "Организатор может подтвердить актуальное расписание.": ["Ұйымдастырушы жаңартылған кестені растай алады.", "The organizer can confirm the updated schedule."],
+  "Организатор подтвердил субботу, точное время ещё согласуют. Что опубликуешь?": ["Ұйымдастырушы сенбіні растады, нақты уақыт әлі келісіліп жатыр. Не жариялайсың?", "The organizer confirmed Saturday. The time is still being agreed. What will you publish?"],
+  "«Ярмарка пройдёт в субботу. Время сообщим после подтверждения»": ["«Жәрмеңке сенбіде өтеді. Уақыты расталған соң хабарлаймыз»", "“The fair will take place on Saturday. We’ll share the time once it’s confirmed”"],
+  "«В субботу в 10:00 состоится ярмарка»": ["«Жәрмеңке сенбі күні сағат 10:00-де өтеді»", "“The fair will take place on Saturday at 10:00”"],
+  "«Известны все подробности ярмарки»": ["«Жәрмеңкенің барлық мәліметі белгілі»", "“All the details of the fair are confirmed”"],
+  "Публикуем подтверждённую дату и честно сообщаем статус времени.": ["Расталған күнді жариялап, уақыттың әлі белгіленбегенін айтамыз.", "Report the confirmed date and explain that the time is still pending."],
+  "Вдоль стены длиной 4 м нужно разместить шкаф шириной 1,2 м и рабочую зону шириной 1,6 м. По заданию школы между ними нужен свободный проход шириной минимум 1 м.": ["Ұзындығы 4 м қабырға бойына ені 1,2 м шкаф пен ені 1,6 м жұмыс аймағын орналастыру керек. Мектептің талабы бойынша олардың арасында кемінде 1 м бос жол қалуы тиіс.", "Along a 4 m wall, fit a 1.2 m cabinet and a 1.6 m workspace. The school requires at least 1 m of clear passage between them."],
+  "Сколько места останется для прохода?": ["Өтетін жолға қанша орын қалады?", "How much space is left for the passage?"],
+  "0,8 м": ["0,8 м", "0.8 m"],
+  "1,2 м": ["1,2 м", "1.2 m"],
+  "1,6 м": ["1,6 м", "1.6 m"],
+  "4 − 1,2 − 1,6 = 1,2 м. Требование выполнено.": ["4 − 1,2 − 1,6 = 1,2 м. Талап орындалды.", "4 − 1.2 − 1.6 = 1.2 m. The plan meets the requirement."],
+  "Шкаф заменили на модель шириной 1,6 м. Как сохранить проход?": ["Шкаф ені 1,6 м үлгіге ауыстырылды. Өтетін жолды қалай сақтайсың?", "The cabinet was replaced with a 1.6 m model. How do you keep the passage clear?"],
+  "Оставить рабочую зону шириной 1,6 м": ["Жұмыс аймағының енін 1,6 м күйінде қалдыру", "Keep the workspace 1.6 m wide"],
+  "Поставить дополнительный стеллаж в проходе": ["Өтетін жолға қосымша сөре қою", "Put an extra shelf in the passage"],
+  "Уменьшить ширину рабочей зоны до 1,4 м": ["Жұмыс аймағының енін 1,4 м-ге дейін азайту", "Reduce the workspace to 1.4 m"],
+  "4 − 1,6 − 1,4 = 1 м. Новый план соответствует заданию.": ["4 − 1,6 − 1,4 = 1 м. Жаңа жоспар талапқа сай.", "4 − 1.6 − 1.4 = 1 m. The new plan meets the requirement."],
+  "В школьном опросе каждый ученик выбрал один кружок. В 9 классе из 30 участников робототехнику выбрали 12, волейбол — 10, дизайн — 8. В 10 классе из 20 участников робототехнику выбрали 5, волейбол — 9, дизайн — 6.": ["Мектеп сауалнамасында әр оқушы бір үйірмені таңдады. 9-сыныптағы 30 оқушының 12-сі робототехниканы, 10-ы волейболды, 8-і дизайнды таңдады. 10-сыныптағы 20 оқушының 5-еуі робототехниканы, 9-ы волейболды, 6-ауы дизайнды таңдады.", "In a school survey, each student chose one club. Of 30 ninth graders, 12 chose robotics, 10 volleyball and 8 design. Of 20 tenth graders, 5 chose robotics, 9 volleyball and 6 design."],
+  "Какой кружок собрал больше всего голосов по двум классам вместе?": ["Екі сынып бойынша қай үйірме ең көп дауыс жинады?", "Which club received the most votes across both grades?"],
+  "Волейбол": ["Волейбол", "Volleyball"],
+  "Робототехника": ["Робототехника", "Robotics"],
+  "Волейбол набрал 19 голосов, робототехника — 17, дизайн — 14.": ["Волейбол 19, робототехника 17, дизайн 14 дауыс жинады.", "Volleyball received 19 votes, robotics 17 and design 14."],
+  "В каком классе выше доля тех, кто выбрал волейбол?": ["Қай сыныпта волейболды таңдағандардың үлесі жоғары?", "Which grade had a higher share of students choosing volleyball?"],
+  "В 9 классе": ["9-сыныпта", "Grade 9"],
+  "В 10 классе": ["10-сыныпта", "Grade 10"],
+  "Доли равны": ["Үлестері тең", "Both shares are equal"],
+  "В 9 классе 10 из 30 — около 33%, в 10 классе 9 из 20 — 45%.": ["9-сыныпта 30 оқушының 10-ы, шамамен 33%. 10-сыныпта 20 оқушының 9-ы, яғни 45%.", "In grade 9, 10 out of 30 is about 33%. In grade 10, 9 out of 20 is 45%."],
+  "Команда измерила количество мусора на одинаковых по площади участках школьного двора. За пять учебных дней у входа насчитали 26 предметов, у спортплощадки — 11, у зоны отдыха — 17.": ["Топ мектеп ауласындағы ауданы бірдей бөліктерде қоқысты санады. Бес оқу күнінде кіреберістен 26, спорт алаңынан 11, демалыс аймағынан 17 қоқыс табылды.", "The team counted litter in equal-sized areas of the schoolyard. Over five school days they found 26 items by the entrance, 11 by the sports area and 17 in the recreation area."],
+  "Где по итогам наблюдения стоит в первую очередь попробовать поставить дополнительную урну?": ["Қосымша қоқыс жәшігін алдымен қай жерге қойып көрген дұрыс?", "Where should you try putting an extra bin first?"],
+  "У спортплощадки": ["Спорт алаңының жанына", "By the sports area"],
+  "У зоны отдыха": ["Демалыс аймағына", "In the recreation area"],
+  "У входа": ["Кіреберіске", "By the entrance"],
+  "На участке у входа команда насчитала больше всего мусора.": ["Топ ең көп қоқысты кіреберіс маңынан тапты.", "The team counted the most litter near the entrance."],
+  "Как проверить, помогла ли урна?": ["Қоқыс жәшігінің көмектескенін қалай тексересің?", "How would you check whether the bin helped?"],
+  "Повторить подсчёт на тех же участках за пять сопоставимых учебных дней": ["Сол жерлерде жағдайы ұқсас бес оқу күні ішінде қайта санау", "Repeat the count in the same areas over five comparable school days"],
+  "Посчитать мусор в одном новом месте": ["Басқа бір жерде қоқысты санау", "Count litter in one new area"],
+  "Спросить одного ученика, понравилась ли ему урна": ["Бір оқушыдан жәшіктің ұнағанын сұрау", "Ask one student whether they like the bin"],
+  "Сопоставимые наблюдения до и после помогут увидеть изменение.": ["Бірдей жағдайдағы бақылаулар өзгерісті байқауға көмектеседі.", "Comparable observations before and after help reveal any change."],
+  "На школьный концерт есть 25 минут и 20 000 ₸. Аренда микрофонов обязательна и стоит 9 000 ₸. Печать афиш стоит 4 000 ₸, оформление сцены — 8 000 ₸.": ["Мектеп концертіне 25 минут пен 20 000 ₸ бөлінді. Микрофон жалдау міндетті және 9 000 ₸ тұрады. Афиша басу 4 000 ₸, сахнаны безендіру 8 000 ₸ тұрады.", "The school concert has 25 minutes and a budget of ₸20,000. Microphone rental is required and costs ₸9,000. Posters cost ₸4,000 and stage decorations cost ₸8,000."],
+  "Какие расходы укладываются в бюджет?": ["Қандай шығындар бюджетке сыяды?", "Which expenses fit the budget?"],
+  "Микрофоны, афиши и оформление": ["Микрофондар, афишалар және безендіру", "Microphones, posters and decorations"],
+  "Микрофоны и оформление": ["Микрофондар мен безендіру", "Microphones and decorations"],
+  "Афиши и оформление": ["Афишалар мен безендіру", "Posters and decorations"],
+  "Микрофоны и оформление стоят 17 000 ₸. Все три позиции обойдутся в 21 000 ₸.": ["Микрофондар мен безендіру 17 000 ₸ тұрады. Үшеуінің жалпы құны 21 000 ₸ болады.", "Microphones and decorations cost ₸17,000. All three would cost ₸21,000."],
+  "Открытие займёт 3 минуты, два номера по 8 минут, финал 4 минуты. Сколько времени останется на все переходы между номерами?": ["Ашылуға 3 минут, екі нөмірге әрқайсысына 8 минуттан, қорытындыға 4 минут кетеді. Нөмірлер арасындағы ауысуларға қанша уақыт қалады?", "The opening takes 3 minutes, two acts take 8 minutes each, and the finale takes 4 minutes. How much time is left for transitions?"],
+  "4 минуты": ["4 минут", "4 minutes"],
+  "1 минута": ["1 минут", "1 minute"],
+  "2 минуты": ["2 минут", "2 minutes"],
+  "25 − (3 + 8 + 8 + 4) = 2 минуты на переходы.": ["25 − (3 + 8 + 8 + 4) = 2 минут. Осы уақыт ауысуларға қалады.", "25 − (3 + 8 + 8 + 4) = 2 minutes for transitions."],
+  "Хочу попробовать ещё": ["Тағы байқап көргім келеді", "I’d like to try another task"],
+  "Пока не уверен(а)": ["Әзірше сенімді емеспін", "I’m not sure yet"],
+  "Мне интереснее другая профессия": ["Маған басқа мамандық қызығырақ", "I’m more interested in another career"],
+  "Срочная доставка": ["Шұғыл жеткізу", "Urgent delivery"],
+  "Курьер выезжает в 09:00. До школы ехать 8 минут, до библиотеки — 5 минут. От библиотеки до школы — 10 минут. Передача занимает 2 минуты. Школа ждёт заказ до 09:11.": ["Курьер 09:00-де шығады. Мектепке дейін 8 минут, кітапханаға дейін 5 минут, кітапханадан мектепке дейін 10 минут жол жүреді. Тапсырысты тапсыруға 2 минут кетеді. Мектеп тапсырысты 09:11-ге дейін күтеді.", "The courier leaves at 09:00. The school is 8 minutes away, the library is 5 minutes away, and the library to school takes 10 minutes. Each handover takes 2 minutes. The school needs its order by 09:11."],
+  "Куда отправить курьера первым?": ["Курьерді алдымен қайда жібересің?", "Where should the courier go first?"],
+  "В школу": ["Мектепке", "To the school"],
+  "В библиотеку": ["Кітапханаға", "To the library"],
+  "Порядок не важен": ["Реті маңызды емес", "The order doesn’t matter"],
+  "Если сначала ехать в школу, заказ передадут в 09:10. Через библиотеку курьер успеет только к 09:19.": ["Алдымен мектепке барса, тапсырыс 09:10-да тапсырылады. Кітапханаға алдымен барса, мектептегі тапсырыс 09:19-да тапсырылады.", "Going to the school first finishes the handover at 09:10. Going via the library finishes it at 09:19."],
+  "Проверка границы": ["Шекаралық мәндерді тексеру", "Testing boundary values"],
+  "Форма принимает возраст от 14 до 17 лет включительно. Ты хочешь проверить границы и соседние значения.": ["Форма 14 пен 17 жас аралығын қоса қабылдайды. Шекаралық және көршілес мәндерді тексергің келеді.", "The form accepts ages 14 to 17 inclusive. You want to test the limits and the values next to them."],
+  "Какой набор возрастов выбрать?": ["Қай жас мәндерін таңдайсың?", "Which ages should you choose?"],
+  "13 и 18 должны отклоняться, а 14 и 17 — приниматься.": ["Форма 13 пен 18-ді қабылдамауы, ал 14 пен 17-ні қабылдауы керек.", "The form should reject 13 and 18 and accept 14 and 17."],
+  "Сообщение об ошибке": ["Қате туралы хабарлама", "Error message"],
+  "Ученик пытается отправить форму записи, но забывает выбрать класс.": ["Оқушы тіркелу формасын жібергісі келеді, бірақ сыныбын таңдауды ұмытып кетті.", "A student tries to submit the sign-up form but forgets to select a class."],
+  "Какое сообщение быстрее поможет исправить ошибку?": ["Қай хабарлама қатені тезірек түзетуге көмектеседі?", "Which message helps the student fix the error fastest?"],
+  "«Ошибка 401»": ["«401 қатесі»", "“Error 401”"],
+  "«Что-то пошло не так»": ["«Бірдеңе дұрыс болмады»", "“Something went wrong”"],
+  "«Выбери класс» рядом с полем класса": ["Сынып өрісінің жанындағы «Сыныбыңды таңда» хабарламасы", "“Select your class” next to the class field"],
+  "Конкретное сообщение рядом с нужным полем объясняет, что сделать дальше.": ["Өрістің жанындағы нақты хабарлама келесі әрекетті түсіндіреді.", "A specific message next to the field explains what to do next."],
+  "Цитата для школьных новостей": ["Мектеп жаңалықтарына дәйексөз", "A quote for the school news"],
+  "Ты записал интервью о волонтёрской акции. Одно предложение плохо слышно, и ты не уверен в двух словах.": ["Еріктілер шарасы туралы сұхбат жаздың. Бір сөйлем анық естілмейді, екі сөзге сенімді емессің.", "You recorded an interview about a volunteering event. One sentence is hard to hear and you’re unsure about two words."],
+  "Как поступить с цитатой?": ["Дәйексөзді қалай қолданасың?", "How should you handle the quote?"],
+  "Уточнить формулировку у собеседника": ["Нақты сөздерді сұхбат берген адамнан сұрау", "Ask the interviewee to confirm the wording"],
+  "Дописать слова по смыслу и поставить кавычки": ["Мағынасына қарап сөз қосып, тырнақшаға алу", "Guess the missing words and put them in quotation marks"],
+  "Взять похожую фразу из другого интервью": ["Басқа сұхбаттан ұқсас сөздерді алу", "Use a similar phrase from a different interview"],
+  "Прямую цитату важно передать точно. Собеседник может подтвердить формулировку.": ["Тікелей дәйексөзді дәл беру маңызды. Сұхбат берген адам сөздерін растай алады.", "A direct quote must be accurate. The interviewee can confirm their words."],
+  "Полка для читальной зоны": ["Оқу аймағына арналған сөре", "A shelf for the reading area"],
+  "На стене свободно 230 см. Проект предусматривает две полки по 90 см и промежуток между ними 30 см.": ["Қабырғада 230 см бос орын бар. Жобада әрқайсысы 90 см екі сөре және олардың арасында 30 см аралық қарастырылған.", "There are 230 cm of free wall space. The plan has two 90 cm shelves with a 30 cm gap between them."],
+  "Сколько места останется по краям суммарно?": ["Екі шетінде жалпы қанша бос орын қалады?", "How much space is left at the two ends combined?"],
+  "10 см": ["10 см", "10 cm"],
+  "20 см": ["20 см", "20 cm"],
+  "50 см": ["50 см", "50 cm"],
+  "230 − 90 − 90 − 30 = 20 см. При симметричной установке останется по 10 см с каждой стороны.": ["230 − 90 − 90 − 30 = 20 см. Симметриялы қойсаң, әр шетінде 10 см қалады.", "230 − 90 − 90 − 30 = 20 cm. With even spacing, each end has 10 cm."],
+  "Посещаемость кружка": ["Үйірмеге қатысу", "Club attendance"],
+  "На первое занятие пришли 12 из 20 записавшихся, на второе — 15 из 30.": ["Бірінші сабаққа тіркелген 20 оқушының 12-сі, екінші сабаққа 30 оқушының 15-і келді.", "At the first session, 12 of 20 registered students attended. At the second, 15 of 30 attended."],
+  "На каком занятии выше доля пришедших?": ["Қай сабақта қатысушылардың үлесі жоғары?", "Which session had the higher attendance rate?"],
+  "На втором": ["Екінші сабақта", "The second"],
+  "Доля одинаковая": ["Үлесі бірдей", "The rates are equal"],
+  "На первом": ["Бірінші сабақта", "The first"],
+  "12 из 20 — 60%, а 15 из 30 — 50%. Число участников и их доля отвечают на разные вопросы.": ["20-ның 12-сі — 60%, 30-дың 15-і — 50%. Қатысушылар саны мен олардың үлесі екі бөлек көрсеткіш.", "12 out of 20 is 60%, while 15 out of 30 is 50%. Attendance counts and attendance rates measure different things."],
+  "Расход бумаги": ["Қағаз шығыны", "Paper use"],
+  "До введения двусторонней печати класс использовал 160 листов за неделю. После изменения расход составил 120 листов при сопоставимом объёме работы.": ["Екіжақты басып шығаруға көшкенге дейін сынып аптасына 160 парақ жұмсады. Өзгерістен кейін жұмыс көлемі шамалас болғанда 120 парақ жұмсалды.", "Before switching to double-sided printing, the class used 160 sheets per week. After the switch, it used 120 sheets for a comparable amount of work."],
+  "На сколько процентов снизился расход?": ["Шығын қанша пайызға азайды?", "By what percentage did paper use fall?"],
+  "На 25%": ["25%-ға", "By 25%"],
+  "На 33%": ["33%-ға", "By 33%"],
+  "На 40%": ["40%-ға", "By 40%"],
+  "Сэкономили 40 листов. 40 ÷ 160 × 100 = 25%.": ["40 парақ үнемделді. 40 ÷ 160 × 100 = 25%.", "The class saved 40 sheets. 40 ÷ 160 × 100 = 25%."],
+  "Замена номера": ["Нөмірді ауыстыру", "Replacing an act"],
+  "В программе есть 6 минут на выступление. Новому номеру нужно 4 минуты, а подготовка сцены занимает ещё 3 минуты.": ["Бағдарламада нөмірге 6 минут бөлінген. Жаңа нөмірге 4 минут, сахнаны дайындауға тағы 3 минут керек.", "There are 6 minutes available in the program. The new act takes 4 minutes and stage setup takes another 3."],
+  "На сколько минут нужно сократить номер или подготовку?": ["Нөмірді немесе дайындықты қанша минутқа қысқарту қажет?", "How much time must you cut from the act or its setup?"],
+  "На 2 минуты": ["2 минутқа", "By 2 minutes"],
+  "На 1 минуту": ["1 минутқа", "By 1 minute"],
+  "Сокращать ничего не нужно": ["Қысқарту қажет емес", "No time needs to be cut"],
+  "4 + 3 = 7 минут, а свободно 6. Нужно освободить одну минуту.": ["4 + 3 = 7 минут, ал бос уақыт 6 минут. Бір минутты қысқарту керек.", "4 + 3 = 7 minutes, and only 6 are available. You need to save one minute."],
+  "Погрузка перед рейсом": ["Рейс алдындағы тиеу", "Loading before departure"],
+  "Рейс начинается в 10:30. Погрузка занимает 12 минут, проверка заказа после погрузки — 5 минут.": ["Рейс 10:30-да басталады. Тиеуге 12 минут, тиеуден кейін тапсырысты тексеруге 5 минут кетеді.", "The trip starts at 10:30. Loading takes 12 minutes and the check after loading takes 5 minutes."],
+  "Когда начать самое позднее?": ["Ең кеш дегенде қай уақытта бастау керек?", "What is the latest time to start?"],
+  "В 10:18": ["10:18-де", "At 10:18"],
+  "В 10:13": ["10:13-те", "At 10:13"],
+  "В 10:08": ["10:08-де", "At 10:08"],
+  "На подготовку нужно 17 минут. 10:30 − 17 минут = 10:13.": ["Дайындыққа 17 минут керек. 10:30 − 17 минут = 10:13.", "Preparation takes 17 minutes. 10:30 − 17 minutes = 10:13."],
+  "Двойное нажатие": ["Екі рет басу", "Double-click"],
+  "После регистрации участнику пришло два подтверждения. В списке он тоже появился дважды.": ["Тіркелгеннен кейін қатысушыға екі растау хабарламасы келді. Тізімде де ол екі рет көрсетілді.", "After signing up, a participant received two confirmations and appeared twice in the list."],
+  "Какую проверку провести первой?": ["Алдымен нені тексересің?", "What would you test first?"],
+  "Два раза быстро нажать «Записаться» и проверить список": ["«Тіркелу» батырмасын екі рет тез басып, тізімді тексеру", "Quickly click “Sign up” twice and check the list"],
+  "Изменить цвет кнопки": ["Батырманың түсін өзгерту", "Change the button color"],
+  "Открыть форму и не отправлять её": ["Форманы ашып, жібермеу", "Open the form without submitting it"],
+  "Повторное нажатие помогает проверить, создаёт ли форма дубликаты.": ["Батырманы қайта басу форманың қайталанған жазба жасайтынын тексеруге көмектеседі.", "Clicking twice helps test whether the form creates duplicate entries."],
+  "Расписание на телефоне": ["Телефондағы сабақ кестесі", "A timetable on a phone"],
+  "На узком экране расписания время урока уходит за правый край.": ["Тар экранда сабақтың уақыты оң жақ шетінен шығып кетеді.", "On a narrow screen, the lesson time runs off the right edge."],
+  "Как изменить экран?": ["Экранды қалай өзгертесің?", "How would you change the screen?"],
+  "Уменьшить шрифт до минимума": ["Қаріпті барынша кішірейту", "Make the font as small as possible"],
+  "Оставить горизонтальную прокрутку для каждого урока": ["Әр сабаққа көлденең жылжытуды қалдыру", "Keep horizontal scrolling for each lesson"],
+  "Расположить время и кабинет отдельной строкой под названием урока": ["Уақыт пен кабинетті сабақ атауының астына бөлек жолға қою", "Put the time and room on a separate line below the class name"],
+  "Две строки позволяют оставить информацию на экране и сохранить читаемый размер текста.": ["Екі жол ақпаратты экранға сыйғызып, мәтіннің оқылуын сақтайды.", "Two lines keep the information on screen and the text readable."],
+  "Подпись к фотографии": ["Фотосуретке жазу", "A photo caption"],
+  "На фотографии трое ребят стоят с дипломами. Ты знаешь название конкурса, но пока не знаешь их места.": ["Суретте үш оқушы диплом ұстап тұр. Байқаудың атауын білесің, бірақ олардың қандай орын алғанын әлі білмейсің.", "Three students are holding certificates in a photo. You know the contest name but not their places yet."],
+  "Что можно написать в подписи после проверки, что это участники конкурса?": ["Олардың байқауға қатысқаны расталса, суретке қандай жазу жазуға болады?", "Once their participation is confirmed, what can you write as the caption?"],
+  "«Наши ученики заняли первые три места»": ["«Оқушыларымыз алғашқы үш орынды иеленді»", "“Our students won the top three places”"],
+  "«Участники школьного конкурса с дипломами»": ["«Мектеп байқауының қатысушылары дипломдарымен»", "“School competition participants with their certificates”"],
+  "«Все получили дипломы за первое место»": ["«Барлығы бірінші орын дипломын алды»", "“All three received first-place certificates”"],
+  "Подпись описывает подтверждённое. Места можно добавить после проверки итогового протокола.": ["Жазуда расталған мәлімет беріледі. Орындарды қорытынды хаттаманы тексергеннен кейін қосуға болады.", "The caption reports confirmed information. Add the places after checking the official results."],
+  "Масштаб на плане": ["Жоспардың масштабы", "Scale on a plan"],
+  "По условию 1 см на плане соответствует 50 см в комнате. На плане стена длиной 8 см.": ["Жоспардағы 1 см бөлмедегі 50 см-ге сәйкес келеді. Қабырғаның жоспардағы ұзындығы 8 см.", "On the plan, 1 cm represents 50 cm in the room. A wall is 8 cm long on the plan."],
+  "Какова длина стены в комнате?": ["Бөлмедегі қабырғаның нақты ұзындығы қанша?", "How long is the actual wall?"],
+  "4 м": ["4 м", "4 m"],
+  "8 м": ["8 м", "8 m"],
+  "40 м": ["40 м", "40 m"],
+  "8 × 50 = 400 см, то есть 4 м.": ["8 × 50 = 400 см, яғни 4 м.", "8 × 50 = 400 cm, or 4 m."],
+  "Необычный результат": ["Ерекше нәтиже", "An unusual result"],
+  "В таблице записано время пяти участников в минутах: 8, 9, 10, 11 и 100. Последний результат сильно отличается.": ["Кестеде бес қатысушының уақыты минутпен көрсетілген: 8, 9, 10, 11 және 100. Соңғы нәтиже басқалардан айтарлықтай өзгеше.", "The table lists five participants’ times in minutes: 8, 9, 10, 11 and 100. The last value is much higher than the others."],
+  "Что сделать перед выводом об обычном времени?": ["Әдеттегі уақыт туралы қорытынды жасамас бұрын не істейсің?", "What should you do before describing a typical time?"],
+  "Сразу удалить 100": ["100 мәнін бірден өшіру", "Delete the value 100 immediately"],
+  "Считать, что все тратят около 100 минут": ["Барлығы шамамен 100 минут жұмсайды деп есептеу", "Assume everyone takes about 100 minutes"],
+  "Проверить исходную запись и сравнить среднее с медианой": ["Бастапқы жазбаны тексеріп, орташа мән мен медиананы салыстыру", "Verify the original record and compare the mean with the median"],
+  "Необычное число может быть и ошибкой, и реальным результатом. Медиана 10 минут помогает описать типичное наблюдение.": ["Ерекше сан қате де, нақты нәтиже де болуы мүмкін. 10 минуттық медиана әдеттегі уақытты сипаттауға көмектеседі.", "An unusual value may be an error or a real result. The median of 10 minutes helps describe a typical time."],
+  "Сравнение двух участков": ["Екі аумақты салыстыру", "Comparing two areas"],
+  "На первом участке 100 м² нашли 10 предметов мусора, на втором участке 50 м² — 8.": ["Ауданы 100 м² бірінші аумақтан 10, ауданы 50 м² екінші аумақтан 8 қоқыс табылды.", "There were 10 pieces of litter in the first area of 100 m² and 8 in the second area of 50 m²."],
+  "Где выше количество мусора на квадратный метр?": ["Қай аумақта бір шаршы метрге шаққанда қоқыс көбірек?", "Which area has more litter per square meter?"],
+  "Одинаково": ["Бірдей", "Both are equal"],
+  "10 ÷ 100 = 0,10 предмета на квадратный метр, а 8 ÷ 50 = 0,16.": ["10 ÷ 100 = 0,10, ал 8 ÷ 50 = 0,16 дана/м².", "10 ÷ 100 = 0.10 items per m², while 8 ÷ 50 = 0.16."],
+  "Репетиции перед концертом": ["Концерт алдындағы дайындық", "Rehearsals before the concert"],
+  "Три команды репетируют по 8 минут. Между соседними командами нужно по 3 минуты на смену реквизита.": ["Үш топ 8 минуттан дайындалады. Топтардың арасында реквизитті ауыстыруға 3 минуттан қажет.", "Three teams rehearse for 8 minutes each. Changing props between consecutive teams takes 3 minutes."],
+  "Сколько времени выделить на весь блок?": ["Барлық дайындыққа қанша уақыт бөлу керек?", "How much time should you allow for the whole block?"],
+  "30 минут": ["30 минут", "30 minutes"],
+  "24 минуты": ["24 минут", "24 minutes"],
+  "33 минуты": ["33 минут", "33 minutes"],
+  "Три репетиции займут 24 минуты. Два перехода добавят ещё 6 минут.": ["Үш дайындық 24 минутқа созылады. Екі ауысуға тағы 6 минут қосылады.", "Three rehearsals take 24 minutes. Two transitions add another 6 minutes."],
+  "шаг к профессии": ["мамандыққа қадам", "a step toward your career"],
+  "Главное меню": ["Басты мәзір", "Main menu"],
+  "Язык приложения": ["Қолданба тілі", "App language"],
+  "Мои итоги": ["Менің нәтижелерім", "My results"],
+  "Профориентационная платформа для 9–11 классов": ["9–11-сыныптарға арналған кәсіптік бағдар платформасы", "Career exploration for grades 9–11"],
+  "Попробуй себя<br>в профессии": ["Өзіңді жаңа мамандықта<br>сынап көр", "Try a career<br>for yourself"],
+  "Выбери рабочую задачу, выполни её и узнай, что тебе понравилось в этой профессии.": ["Кәсіби тапсырманы таңдап, орындап көр. Осы мамандықтың қай тұсы ұнайтынын анықта.", "Pick a real-world task, give it a try, and see what you enjoy about the career."],
+  "Выбрать профессию ↓": ["Мамандық таңдау ↓", "Choose a career ↓"],
+  "Задание дня": ["Күн тапсырмасы", "Daily challenge"],
+  "1–2 минуты": ["1–2 минут", "1–2 minutes"],
+  "Выполнено": ["Орындалды", "Completed"],
+  "Доступно сегодня": ["Бүгін қолжетімді", "Available today"],
+  "Посмотреть разбор": ["Талдауды көру", "View explanation"],
+  "Открыть задание дня": ["Күн тапсырмасын ашу", "Open daily challenge"],
+  "Выбери профпробу": ["Кәсіби сынаманы таңда", "Choose a career task"],
+  "Итог сохранён": ["Нәтиже сақталды", "Result saved"],
+  "Пройти снова": ["Қайта орындау", "Try again"],
+  "Начать пробу": ["Сынаманы бастау", "Start task"],
+  "Верное решение": ["Дұрыс шешім", "Correct answer"],
+  "Разбор решения": ["Шешімді талдау", "Answer explanation"],
+  "Новое задание — завтра.": ["Жаңа тапсырма ертең ашылады.", "A new challenge opens tomorrow."],
+  "На главную": ["Басты бетке", "Home"],
+  "Проверить решение": ["Шешімді тексеру", "Check answer"],
+  "Ежедневные задания": ["Күнделікті тапсырмалар", "Daily challenges"],
+  "Дней подряд": ["Қатарынан орындалған күндер", "Day streak"],
+  "Разбор просмотрен": ["Талдау қаралды", "Explanation viewed"],
+  "К заданию дня": ["Күн тапсырмасына өту", "Go to daily challenge"],
+  "Курьер выезжает со склада в 09:00. Нужно доставить три заказа. Передача каждого заказа занимает 2 минуты. Срок считается по завершению передачи. Возвращаться на склад не нужно.": ["Курьер қоймадан 09:00-де шығады. Үш тапсырысты жеткізу керек. Әр тапсырысты тапсыруға 2 минут кетеді. Жеткізу мерзімі тапсыру аяқталған сәтпен есептеледі. Қоймаға қайту қажет емес.", "The courier leaves the warehouse at 09:00 and must deliver three orders. Each handover takes 2 minutes. An order counts as delivered when the handover ends. There is no need to return to the warehouse."],
+  "Точки и время поездки условные.": ["Мекендер мен жол жүру уақыты шартты.", "Locations and travel times are illustrative."],
+  "Сроки доставки": ["Жеткізу мерзімдері", "Delivery deadlines"],
+  "Точка": ["Мекен", "Stop"],
+  "Успеть до": ["Мерзімі", "Due by"],
+  "Дорога между точками, минуты": ["Мекендер арасындағы жол уақыты, минут", "Travel between stops, minutes"],
+  "Откуда": ["Қай жерден", "From"],
+  "Нажми на точки в порядке доставки.": ["Мекендерді жеткізу ретімен бас.", "Select the stops in delivery order."],
+  "Убрать последнюю": ["Соңғысын алып тастау", "Remove last stop"],
+  "Маршрут": ["Бағыт", "Route"],
+  "По правилам формы для записи нужны имя и класс. Имя из одних пробелов считается пустым. Ученик проверил четыре случая и записал результаты.": ["Тіркелу үшін аты мен сыныбын көрсету керек. Тек бос орындардан тұратын ат бос деп саналады. Оқушы төрт жағдайды тексеріп, нәтижелерін жазды.", "The sign-up form requires a name and class. A name made up only of spaces is blank. A student tested four cases and recorded the results."],
+  "Отметь случаи, в которых форма сработала с ошибкой.": ["Форма қате жұмыс істеген жағдайларды белгіле.", "Select the cases where the form behaved incorrectly."],
+  "В 10:12 пятиклассник открывает расписание в телефоне. Следующий урок — математика в 10:20. Кабинет поменялся с 204 на 302. Помоги ученику быстро найти нужный кабинет.": ["5-сынып оқушысы сағат 10:12-де телефоннан сабақ кестесін ашады. Келесі сабақ — 10:20-дағы математика. Кабинет 204-тен 302-ге ауысты. Оқушыға дұрыс кабинетті тез табуға көмектес.", "At 10:12, a fifth grader opens the timetable on their phone. The next class is math at 10:20. The room changed from 204 to 302. Help the student quickly find the right room."],
+  "Что поставить в верхнюю карточку?": ["Жоғарғы карточкада нені көрсетесің?", "What belongs in the top card?"],
+  "Список всех уроков недели": ["Аптадағы барлық сабақтар тізімі", "A list of every class this week"],
+  "Следующий урок, время и актуальный кабинет 302": ["Келесі сабақ, уақыты және жаңа 302-кабинет", "The next class, its time and the updated room 302"],
+  "Новости школы и кнопку «Расписание»": ["Мектеп жаңалықтары және «Сабақ кестесі» батырмасы", "School news and a “Timetable” button"],
+  "Как обозначить смену кабинета?": ["Кабинеттің ауысқанын қалай көрсетесің?", "How should you show the room change?"],
+  "Показать «Кабинет изменился: 204 → 302» рядом с уроком": ["Сабақтың жанында «Кабинет ауысты: 204 → 302» деп көрсету", "Show “Room changed: 204 → 302” next to the class"],
+  "Выделить номер зелёным цветом": ["Кабинет нөмірін жасыл түспен белгілеу", "Highlight the room number in green"],
+  "Спрятать информацию в настройках": ["Ақпаратты баптауларға жасыру", "Hide the information in settings"],
+  "Верно": ["Дұрыс", "Correct"],
+  "Можно улучшить.": ["Жақсартуға болады.", "Room to improve."],
+  "Все профессии": ["Барлық мамандықтар", "All careers"],
+  "Хочешь попробовать ещё одну задачу этой профессии?": ["Осы мамандық бойынша тағы бір тапсырманы орындап көргің келе ме?", "Would you like to try another task from this career?"],
+  "Да, хочу попробовать": ["Иә, байқап көргім келеді", "Yes, I’d like to try"],
+  "Сохранить итог": ["Нәтижені сақтау", "Save result"],
+  "✓ В срок": ["✓ Уақытында", "✓ On time"],
+  "Опоздание на {0} мин": ["{0} минутқа кешікті", "{0} min late"],
+  "В срок: {0} из 3. Весь маршрут: {1} мин.": ["Уақытында: 3 тапсырыстың {0}-і. Бағыттың жалпы уақыты: {1} минут.", "On time: {0} of 3. Total route: {1} min."],
+  "Сравни сроки и время поездки. Ты можешь изменить порядок точек и проверить другой вариант.": ["Жеткізу мерзімдерін жол уақытымен салыстыр. Мекендердің ретін өзгертіп, басқа нұсқаны тексере аласың.", "Compare the deadlines with actual travel times. You can change the order of stops and check another route."],
+  "Верно оценено {0} из 4 проверок.": ["4 тексерудің {0}-і дұрыс бағаланды.", "You evaluated {0} of 4 cases correctly."],
+  "Ошибки в случаях 1 и 4. Форма приняла пустое имя и имя из пробелов. В обоих случаях она должна попросить ввести имя.": ["1 және 4-жағдайларда қате бар. Форма бос атты және тек бос орындардан тұратын атты қабылдады. Екі жағдайда да аты-жөнін енгізуді сұрауы керек.", "Cases 1 and 4 contain bugs. The form accepted a blank name and a name containing only spaces. It should ask for a name in both cases."],
+  "Удачных решений: {0} из 2.": ["Сәтті шешімдер: 2 тапсырманың {0}-і.", "Good decisions: {0} of 2."],
+  "Верных решений: {0} из {1}.": ["Дұрыс шешімдер: {1} тапсырманың {0}-і.", "Correct decisions: {0} of {1}."],
+  "Сверху лучше показать ближайший урок, время и кабинет 302. Текст «Кабинет изменился: 204 → 302» объясняет, что изменилось, даже если ученик не различает цвета.": ["Жоғарыға келесі сабақты, оның уақытын және 302-кабинетті шығарған дұрыс. «Кабинет ауысты: 204 → 302» деген жазу түстерді ажыратпайтын оқушыға да өзгерісті түсіндіреді.", "Put the next class, time and room 302 at the top. The text “Room changed: 204 → 302” explains the change even if the student cannot distinguish colors."],
+  "Итоги сохраняются в этом браузере. После повторной пробы здесь появится последнее сохранённое решение.": ["Нәтижелер осы браузерде сақталады. Тапсырманы қайталап орындасаң, мұнда соңғы сақталған нәтиже көрсетіледі.", "Results are stored in this browser. If you repeat a task, your latest saved result appears here."],
+  "Пройдено профпроб: {0} из {1}": ["Орындалған сынамалар: {1} тапсырманың {0}-і", "Career tasks completed: {0} of {1}"],
+  "Скачать итоги для Excel": ["Нәтижелерді Excel үшін жүктеп алу", "Download results for Excel"],
+  "К профессиям": ["Мамандықтарға өту", "Explore careers"],
+  "Пройди первую профпробу, чтобы увидеть свой итог.": ["Нәтижеңді көру үшін алғашқы кәсіби сынаманы орында.", "Complete your first career task to see your result."],
+  "Что ты попробовал(а):": ["Байқап көрген дағдың:", "What you practiced:"],
+  "Профессия": ["Мамандық", "Career"],
+  "Задание": ["Тапсырма", "Task"],
+  "Итог": ["Нәтиже", "Result"],
+  "Рабочий навык": ["Кәсіби дағды", "Career skill"],
+  "Интерес": ["Қызығушылық", "Interest"],
+  "Результат доступен до закрытия страницы.": ["Нәтиже бетті жапқанға дейін қолжетімді.", "Your result is available until you close this page."],
+  "Итог сохранён. Он доступен в разделе «Мои итоги».": ["Нәтиже сақталды. Оны «Менің нәтижелерім» бөлімінен көре аласың.", "Result saved. You can find it under “My results.”"],
+  "Итог доступен в разделе «Мои итоги» до закрытия страницы.": ["Бетті жапқанға дейін нәтиже «Менің нәтижелерім» бөлімінде қолжетімді.", "Your result is available under “My results” until you close this page."]
+};
+
+const languageKey = 'orle-language';
+const locales = {ru: 'ru-KZ', kk: 'kk-KZ', en: 'en-GB'};
+let language = 'ru';
+try {
+  const savedLanguage = localStorage.getItem(languageKey);
+  if (Object.hasOwn(locales, savedLanguage)) language = savedLanguage;
+} catch {}
+
+function t(text, ...values) {
+  const index = language === 'kk' ? 0 : 1;
+  const translated = language === 'ru' ? text : translations[text]?.[index] ?? text;
+  return translated.replace(/\{(\d+)\}/g, (match, i) => values[i] ?? match);
+}
+
+// Shared labels in the screen templates. Task text is localized from its structured data.
+const screenLabels = ["шаг к профессии", "Главное меню", "Язык приложения", "Мои итоги", "Профориентационная платформа для 9–11 классов", "Попробуй себя<br>в профессии", "Выбери рабочую задачу, выполни её и узнай, что тебе понравилось в этой профессии.", "Выбрать профессию ↓", "Задание дня", "1–2 минуты", "Выполнено", "Доступно сегодня", "Посмотреть разбор", "Открыть задание дня", "Выбери профпробу", "Итог сохранён", "Пройти снова", "Начать пробу", "Верное решение", "Разбор решения", "Новое задание — завтра.", "На главную", "Проверить решение", "Ежедневные задания", "Дней подряд", "Разбор просмотрен", "К заданию дня", "Курьер выезжает со склада в 09:00. Нужно доставить три заказа. Передача каждого заказа занимает 2 минуты. Срок считается по завершению передачи. Возвращаться на склад не нужно.", "Точки и время поездки условные.", "Сроки доставки", "Точка", "Успеть до", "Дорога между точками, минуты", "Откуда", "Нажми на точки в порядке доставки.", "Убрать последнюю", "Маршрут", "По правилам формы для записи нужны имя и класс. Имя из одних пробелов считается пустым. Ученик проверил четыре случая и записал результаты.", "Отметь случаи, в которых форма сработала с ошибкой.", "В 10:12 пятиклассник открывает расписание в телефоне. Следующий урок — математика в 10:20. Кабинет поменялся с 204 на 302. Помоги ученику быстро найти нужный кабинет.", "Что поставить в верхнюю карточку?", "Список всех уроков недели", "Следующий урок, время и актуальный кабинет 302", "Новости школы и кнопку «Расписание»", "Как обозначить смену кабинета?", "Показать «Кабинет изменился: 204 → 302» рядом с уроком", "Выделить номер зелёным цветом", "Спрятать информацию в настройках", "Верно", "Можно улучшить.", "Все профессии", "Хочешь попробовать ещё одну задачу этой профессии?", "Да, хочу попробовать", "Сохранить итог", "✓ В срок", "Сравни сроки и время поездки. Ты можешь изменить порядок точек и проверить другой вариант.", "Ошибки в случаях 1 и 4. Форма приняла пустое имя и имя из пробелов. В обоих случаях она должна попросить ввести имя.", "Сверху лучше показать ближайший урок, время и кабинет 302. Текст «Кабинет изменился: 204 → 302» объясняет, что изменилось, даже если ученик не различает цвета.", "Итоги сохраняются в этом браузере. После повторной пробы здесь появится последнее сохранённое решение.", "Скачать итоги для Excel", "К профессиям", "Пройди первую профпробу, чтобы увидеть свой итог.", "Что ты попробовал(а):", "Профессия", "Задание", "Итог", "Рабочий навык", "Интерес", "Результат доступен до закрытия страницы.", "Итог сохранён. Он доступен в разделе «Мои итоги».", "Итог доступен в разделе «Мои итоги» до закрытия страницы."];
+const escapePattern = /[.*+?^$${}()|[\]\\]/g;
+const screenPattern = new RegExp(
+  '(?<![\\p{L}])(?:' + [...screenLabels].sort((a,b) => b.length-a.length)
+    .map(label => label.replace(escapePattern, '\\$&')).join('|') + ')(?![\\p{L}])', 'gu'
+);
+function screen(markup) {
+  return language === 'ru' ? markup : markup.replace(screenPattern, label => t(label));
+}
+
+let professions, stops, checks, cases, dailyChallenges;
+function localizeContent() {
+  professions = Object.fromEntries(Object.entries(baseProfessions).map(([id, job]) =>
+    [id, {icon: job.icon, title:t(job.title), field:t(job.field), intro:t(job.intro), skill:t(job.skill)}]
+  ));
+  stops = baseStops.map(stop => t(stop));
+  checks = baseChecks.map(([input, result, bug]) => [t(input), t(result), bug]);
+  cases = Object.fromEntries(Object.entries(baseCases).map(([id, scenario]) => [id, {
+    brief:t(scenario.brief),
+    steps:scenario.steps.map(([question, choices, correct, explanation]) =>
+      [t(question), choices.map(choice => t(choice)), correct, t(explanation)])
+  }]));
+  const languageIndex = {ru:0, kk:1, en:2}[language];
+  for (const [id, group, names, correct, alternative] of quickCareers) {
+    professions[id] = {
+      title:names[languageIndex], group, field:careerGroups[group][languageIndex],
+      icon:careerGroups[group][3], intro:t('Короткая профпроба'),
+      skill:correct[languageIndex], search:names.join(' '), quick:true
+    };
+    const correctFirst = id.charCodeAt(id.length - 1) % 2 === 0;
+    const first = correctFirst ? correct : alternative;
+    const second = correctFirst ? alternative : correct;
+    cases[id] = {steps:[[
+      t('Какое действие больше соответствует работе специалиста?'),
+      [first[languageIndex], second[languageIndex]], correctFirst ? 0 : 1, correct[languageIndex]
+    ]]};
+  }
+  for (const [id, group] of Object.entries(originalGroups)) {
+    professions[id].group = group;
+    professions[id].search = [baseProfessions[id].title, ...(translations[baseProfessions[id].title] ?? [])].join(' ');
+  }
+  dailyChallenges = baseDailyChallenges.map(([id, title, brief, question, choices, correct, explanation]) =>
+    [id, t(title), t(brief), t(question), choices.map(choice => t(choice)), correct, t(explanation)]);
+}
+localizeContent();
+
+const dailyKey = 'profproba-daily-v1';
+let dailyHistory = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(dailyKey));
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) dailyHistory = saved;
+} catch {}
+const dayLength = 86400000;
+function dayNumber(now = new Date()) {
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / dayLength;
+}
+function dailyChallenge(day) {
+  return dailyChallenges[((day % dailyChallenges.length) + dailyChallenges.length) % dailyChallenges.length];
+}
+function dailyStreak(today) {
+  let day = Object.hasOwn(dailyHistory, today) ? today : today - 1;
+  while (Object.hasOwn(dailyHistory, day)) day--;
+  return (Object.hasOwn(dailyHistory, today) ? today : today - 1) - day;
+}
+function dailyDate(day) {
+  return new Intl.DateTimeFormat(locales[language],{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(day * dayLength));
+}
+
+const storageKey = 'profproba-results-v1';
+let progress = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  for (const id of Object.keys(professions)) {
+    if (typeof saved?.[id]?.summary === 'string' && typeof saved[id].interest === 'string') {
+      const interest = interests.indexOf(saved[id].interest);
+      const [, score, total] = saved[id].summary.match(/(\d+)\D+(\d+)/) ?? [];
+      progress[id] = {interest, score:Number(score), total:Number(total), summary:saved[id].summary};
+      if (id === 'logistics') progress[id].minute = Number(saved[id].summary.match(/(\d+) мин/)?.[1]);
+    } else if (Number.isInteger(saved?.[id]?.score) && interests[saved[id].interest]) {
+      progress[id] = saved[id];
+    }
+  }
+} catch {}
+let active = 'home';
+let openedDay = null;
+let route = [];
+let assessment = null;
+const app = document.querySelector('#app');
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = 'Örle — ' + t('шаг к профессии');
+  document.querySelector('#language').value = language;
+  document.querySelector('#language').setAttribute('aria-label', t('Язык приложения'));
+  document.querySelector('#navigation').setAttribute('aria-label', t('Главное меню'));
+  document.querySelector('#results-label').textContent = t('Мои итоги');
+  document.querySelector('#city-nav').textContent = '🏙️ ' + ({ru:'Город профессий',kk:'Мамандықтар қаласы',en:'Career city'}[language]);
+  document.querySelector('#footer').textContent = t('Профориентационная платформа для 9–11 классов');
+}
+function changeLanguage(nextLanguage) {
+  if (!Object.hasOwn(locales, nextLanguage) || nextLanguage === language) return;
+  const checked = [...app.querySelectorAll('input:checked')].map(input => [input.name, input.value]);
+  const reviewed = assessment !== null;
+  language = nextLanguage;
+  try { localStorage.setItem(languageKey, language); } catch {}
+  localizeContent();
+  applyLanguage();
+  if (active === 'home') renderHome();
+  else if (active === 'results') renderResults();
+  else if (active === 'daily') renderDaily();
+  else if (modules.some(m=>m[0]===active)) renderExtra(active);
+  else {
+    renderMission(active);
+    if (active === 'logistics') updateRoute();
+  }
+  for (const input of app.querySelectorAll('input')) {
+    input.checked = checked.some(([name, value]) => name === input.name && value === input.value);
+  }
+  if (reviewed) showReview(new FormData(document.querySelector('#mission')));
+  updateCount();
+}
+
+function updateCount() {
+  document.querySelector('#count').textContent = '(' + Object.keys(progress).length + '/' + Object.keys(professions).length + ')';
+}
+function openPage(page) {
+  active = page;
+  route = [];
+  assessment = null;
+  if (page === 'home') renderHome();
+  else if (page === 'results') renderResults();
+  else if (page === 'daily') renderDaily();
+  else if (modules.some(m=>m[0]===page)) renderExtra(page);
+  else renderMission(page);
+  updateCount();
+  const title = app.querySelector('h1,h2');
+  title.tabIndex = -1;
+  title.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function renderHome() {
+  const today = dayNumber();
+  const [job, title] = dailyChallenge(today);
+  const completed = Object.hasOwn(dailyHistory, today);
+  app.innerHTML = screen(`
+    <section class="hero">
+      <div><h1>Попробуй себя<br>в профессии</h1>
+      <p>Выбери рабочую задачу, выполни её и узнай, что тебе понравилось в этой профессии.</p>
+      <button class="primary" data-action="catalog">Выбрать профессию ↓</button> <button class="primary" data-page="city">${L("🏙️ Открыть город","🏙️ Қаланы ашу","🏙️ Explore city")}</button></div>
+      <div class="hero-visual" aria-hidden="true"><div class="hero-icons">
+        <span>🎙️</span><span>📐</span><span>🔍</span><span>🌱</span>
+      </div></div>
+    </section>
+    <section class="daily-banner" data-job="${job}">
+      <div><p class="meta">Задание дня · ${dailyDate(today)} · 1–2 минуты</p>
+      <h2>${title}</h2><p>${professions[job].title} · ${completed ? 'Выполнено' : 'Доступно сегодня'}</p></div>
+      <button class="primary" data-page="daily">${completed ? 'Посмотреть разбор' : 'Открыть задание дня'}</button>
+    </section>
+    <section class="section" id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" tabindex="-1">${t('Каталог профессий')}</h2>
+      <div class="catalog-filters">
+        <label>${t('Поиск профессии')}<input type="search" id="career-search"></label>
+        <label>${t('Сфера')}<select id="career-group">
+          <option value="">${t('Все сферы')}</option>
+          ${Object.entries(careerGroups).map(([key, group]) =>
+            '<option value="' + key + '">' + group[{ru:0,kk:1,en:2}[language]] + '</option>').join('')}
+        </select></label>
+      </div>
+      <p id="career-count" class="muted" role="status"></p>
+      <div id="career-list" class="grid"></div>
+      <button type="button" id="career-more" data-action="more-careers">${t('Показать ещё')}</button>
+    </section>`);
+  app.querySelector('#catalog').insertAdjacentHTML('beforebegin',hub());
+  app.querySelector('#career-search').value = careerSearch;
+  app.querySelector('#career-group').value = careerGroup;
+  renderCareerList();
+}
+
+let careerSearch = '';
+let careerGroup = '';
+const pageSize = 20;
+let careerLimit = pageSize;
+
+function renderCareerList() {
+  const terms = careerSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const entries = Object.entries(professions);
+  const matching = entries.filter(([, job]) => {
+    const text = (job.search + ' ' + job.field).toLowerCase();
+    return (!careerGroup || job.group === careerGroup) && terms.every(term => text.includes(term));
+  });
+  app.querySelector('#career-count').textContent = t('Найдено: {0} из {1}', matching.length, entries.length);
+  app.querySelector('#career-list').innerHTML = matching.length ? screen(matching.slice(0, careerLimit).map(([id, job]) => `
+    <article class="card" data-job="${id}">
+      <span class="icon" aria-hidden="true">${job.icon}</span>
+      <div class="meta">${job.field}${progress[id] ? ' • Итог сохранён' : ''}</div>
+      <h3>${job.title}</h3><p class="muted">${job.intro}</p>
+      <button class="primary" data-page="${id}" aria-label="Начать пробу: ${job.title}">${progress[id] ? 'Пройти снова' : 'Начать пробу'}</button>
+    </article>`).join('')) : '<p>' + t('По этому запросу ничего не найдено.') + '</p>';
+  app.querySelector('#career-more').hidden = matching.length <= careerLimit;
+}
+
+
+function dailyFeedback(day) {
+  const challenge = dailyChallenge(day);
+  const correct = dailyHistory[day] === challenge[5];
+  return '<section class="feedback"><h3 tabindex="-1">' + (correct ? 'Верное решение' : 'Разбор решения') +
+    '</h3><p>' + challenge[6] + '</p><p>Новое задание — завтра.</p></section>';
+}
+
+function renderDaily() {
+  openedDay = dayNumber();
+  const [job, title, brief, question, answers] = dailyChallenge(openedDay);
+  const completed = Object.hasOwn(dailyHistory, openedDay);
+  app.innerHTML = screen(`<section class="panel" data-job="${job}">
+    <button type="button" data-page="home">← На главную</button>
+    <div class="section mission-title"><span class="icon" aria-hidden="true">${professions[job].icon}</span>
+      <div><p class="meta">Задание дня · ${professions[job].title}</p><h2>${title}</h2></div></div>
+    <p>${brief}</p>
+    ${completed ? dailyFeedback(openedDay) : `<form id="daily-form">
+      <fieldset><legend>${question}</legend>${options('daily-choice', answers)}</fieldset>
+      <button type="submit" class="primary">Проверить решение</button>
+    </form>`}
+    <p id="daily-status" role="status"></p>
+  </section>`);
+}
+
+function renderDailyHistory() {
+  const today = dayNumber();
+  const dates = Object.keys(dailyHistory).map(Number).filter(day => Number.isInteger(day) && day <= today).sort((a,b) => b-a);
+  return screen(`<section class="daily-history"><h3>Ежедневные задания</h3>
+    <div class="row"><strong>Выполнено: ${dates.length}</strong><strong>Дней подряд: ${dailyStreak(today)}</strong></div>
+    ${dates.length ? '<ul>' + dates.slice(0,7).map(day => '<li>' + dailyDate(day) + ' — ' + dailyChallenge(day)[1] +
+      ' · ' + (dailyHistory[day] === dailyChallenge(day)[5] ? 'Верно' : 'Разбор просмотрен') + '</li>').join('') + '</ul>' : ''}
+    <button type="button" data-page="daily">К заданию дня</button>
+  </section>`);
+}
+
+function logisticsBody() {
+  return `
+    <p>Курьер выезжает со склада в 09:00. Нужно доставить три заказа. Передача каждого заказа занимает 2 минуты. Срок считается по завершению передачи. Возвращаться на склад не нужно.</p>
+    <p class="muted">Точки и время поездки условные.</p>
+    <div class="scroll"><table><caption>Сроки доставки</caption><thead><tr><th>Точка</th><th>Успеть до</th></tr></thead><tbody>
+    ${stops.slice(1).map((name,i) => '<tr><td>'+name+'</td><td>'+clock(deadlines[i+1])+'</td></tr>').join('')}</tbody></table></div>
+    <div class="scroll"><table><caption>Дорога между точками, минуты</caption><thead><tr><th scope="col">Откуда</th>${stops.map(name=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>
+    ${travel.map((row,i)=>'<tr><th scope="row">'+stops[i]+'</th>'+row.map(n=>'<td>'+(n || '—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
+    <p><strong>Нажми на точки в порядке доставки.</strong></p>
+    <div class="row">${stops.slice(1).map((name,i)=>'<button type="button" data-stop="'+(i+1)+'">'+name+'</button>').join('')}<button type="button" data-action="undo" disabled>Убрать последнюю</button></div>
+    <div id="route" class="route" aria-label="Маршрут" aria-live="polite"><span>${stops[0]}</span><b aria-hidden="true">→</b><span>…</span></div>`;
+}
+
+function testingBody() {
+  return `
+    <p>По правилам формы для записи нужны имя и класс. Имя из одних пробелов считается пустым. Ученик проверил четыре случая и записал результаты.</p>
+    <fieldset><legend>Отметь случаи, в которых форма сработала с ошибкой.</legend>
+      ${checks.map(([input, outcome],i) => `<label class="case"><input type="checkbox" name="bug" value="${i}"><span><strong>${input}</strong><br>${outcome}</span></label>`).join('')}
+    </fieldset>`;
+}
+
+function designBody() {
+  return `
+    <p>В 10:12 пятиклассник открывает расписание в телефоне. Следующий урок — математика в 10:20. Кабинет поменялся с 204 на 302. Помоги ученику быстро найти нужный кабинет.</p>
+    <fieldset><legend>Что поставить в верхнюю карточку?</legend>
+    ${options('design', ['Список всех уроков недели', 'Следующий урок, время и актуальный кабинет 302', 'Новости школы и кнопку «Расписание»'])}</fieldset>
+    <fieldset><legend>Как обозначить смену кабинета?</legend>
+    ${options('change', ['Показать «Кабинет изменился: 204 → 302» рядом с уроком', 'Выделить номер зелёным цветом', 'Спрятать информацию в настройках'])}</fieldset>`;
+}
+
+function options(name, labels) {
+  return labels.map((label,i)=>`<label class="case"><input type="radio" name="${name}" value="${i}" required><span>${label}</span></label>`).join('');
+}
+
+function caseBody(id) {
+  const scenario = cases[id];
+  return (scenario.brief ? '<p>' + scenario.brief + '</p>' : '') + scenario.steps.map(([question, answers], index) =>
+    '<fieldset><legend>' + question + '</legend>' + options('step' + index, answers) + '</fieldset>'
+  ).join('');
+}
+
+function evaluateCase(id, values) {
+  const answers = cases[id].steps.map(([question, options, correct, explanation], index) => ({
+    question, explanation, right: values.get('step' + index) === String(correct)
+  }));
+  const total = answers.filter(answer => answer.right).length;
+  return {
+    score:total, total:answers.length,
+    detail: '<ol>' + answers.map(answer =>
+      '<li><strong>' + answer.question + '</strong><br>' +
+      (answer.right ? t('Верно') + '. ' : t('Можно улучшить.') + ' ') + answer.explanation + '</li>'
+    ).join('') + '</ol>'
+  };
+}
+
+function renderMission(id) {
+  const job = professions[id];
+  const bodies = {logistics:logisticsBody, testing:testingBody, design:designBody};
+  app.innerHTML = screen(`<section class="panel" data-job="${id}">
+    <button type="button" data-page="home">← Все профессии</button>
+    <div class="section mission-title"><span class="icon" aria-hidden="true">${job.icon}</span><div><p class="meta">${job.field}</p><h2>${job.title}</h2></div></div>
+    <form id="mission">${bodies[id] ? bodies[id]() : caseBody(id)}
+      <button type="submit" class="primary" ${id==='logistics'?'disabled':''}>Проверить решение</button>
+    </form>
+    <div id="review"></div>
+    <form id="reflection" hidden>
+      <fieldset><legend>Хочешь попробовать ещё одну задачу этой профессии?</legend>
+        ${options('interest',['Да, хочу попробовать', ...interests.slice(1)].map(label => t(label)))}
+      </fieldset>
+      <button class="primary" type="submit">Сохранить итог</button>
+    </form>
+    <p class="status" id="message" role="status"></p>
+  </section>`);
+}
+
+function clock(minute) {
+  return '09:' + String(minute).padStart(2,'0');
+}
+function evaluateRoute(order) {
+  let previous = 0;
+  let minute = 0;
+  const arrivals = order.map(stop => {
+    minute += travel[previous][stop] + 2;
+    previous = stop;
+    return {stop, minute, onTime: minute <= deadlines[stop]};
+  });
+  return {arrivals, minute, onTime:arrivals.filter(item=>item.onTime).length};
+}
+
+function evaluate(id, values) {
+  if (cases[id]) return evaluateCase(id, values);
+  if (id === 'logistics') {
+    const result = evaluateRoute(route);
+    const rows = result.arrivals.map(({stop, minute, onTime}) =>
+      '<li class="'+(onTime?'':'late')+'"><strong>'+stops[stop]+' · '+clock(minute)+'</strong><br>'+(onTime?t('✓ В срок'):t('Опоздание на {0} мин', minute-deadlines[stop]))+'</li>').join('');
+    return {score:result.onTime, minute:result.minute, detail:'<ul class="arrivals">'+rows+'</ul><p>Сравни сроки и время поездки. Ты можешь изменить порядок точек и проверить другой вариант.</p>'};
+  }
+  if (id === 'testing') {
+    const marked = values.getAll('bug').map(Number);
+    const correct = checks.filter((entry,i)=>entry[2]===marked.includes(i)).length;
+    return {
+      score:correct,
+      detail:'<p>Ошибки в случаях 1 и 4. Форма приняла пустое имя и имя из пробелов. В обоих случаях она должна попросить ввести имя.</p>'
+    };
+  }
+  const correct = Number(values.get('design')==='1') + Number(values.get('change')==='0');
+  return {
+    score:correct,
+    detail:'<p>Сверху лучше показать ближайший урок, время и кабинет 302. Текст «Кабинет изменился: 204 → 302» объясняет, что изменилось, даже если ученик не различает цвета.</p>'
+  };
+}
+
+function resultSummary(id, result) {
+  if (!Number.isFinite(result.score)) return result.summary ?? '';
+  if (id === 'logistics' && Number.isFinite(result.minute)) {
+    return t('В срок: {0} из 3. Весь маршрут: {1} мин.', result.score, result.minute);
+  }
+  if (id === 'testing') return t('Верно оценено {0} из 4 проверок.', result.score);
+  if (id === 'design') return t('Удачных решений: {0} из 2.', result.score);
+  return t('Верных решений: {0} из {1}.', result.score, result.total ?? 2);
+}
+
+function showReview(values) {
+  assessment = evaluate(active, values);
+  const review = document.querySelector('#review');
+  review.innerHTML = screen('<section class="feedback"><h3 tabindex="-1">' +
+    resultSummary(active, assessment) + '</h3>' + assessment.detail + '<p><strong>' +
+    t('Рабочий навык') + ':</strong> ' + professions[active].skill + '.</p></section>');
+  document.querySelector('#reflection').hidden = false;
+  return review;
+}
+
+function clearReview() {
+  assessment = null;
+  document.querySelector('#review').replaceChildren();
+  document.querySelector('#reflection').hidden = true;
+  document.querySelector('#message').textContent = '';
+}
+function updateRoute() {
+  const labels = [stops[0], ...route.map(index => stops[index])];
+  if (route.length < 3) labels.push('…');
+  document.querySelector('#route').innerHTML = labels.map(label => '<span>' + label + '</span>')
+    .join('<b aria-hidden="true">→</b>');
+  document.querySelectorAll('[data-stop]').forEach(button => button.disabled=route.includes(Number(button.dataset.stop)));
+  document.querySelector('[data-action="undo"]').disabled = !route.length;
+  document.querySelector('#mission [type="submit"]').disabled = route.length!==3;
+  clearReview();
+}
+
+function renderResults() {
+  const completed = Object.keys(progress).length;
+  const total = Object.keys(professions).length;
+  app.innerHTML = screen(`<section class="panel"><h2>Мои итоги</h2>
+    <p class="muted">Итоги сохраняются в этом браузере. После повторной пробы здесь появится последнее сохранённое решение.</p>
+    <label class="progress-label" for="completed">${t('Пройдено профпроб: {0} из {1}', completed, total)}</label>
+    <progress id="completed" value="${completed}" max="${total}"></progress>
+    <div id="saved"></div>
+    ${renderDailyHistory()}
+    ${Object.keys(progress).length ? '<button class="export" data-action="export">Скачать итоги для Excel</button>' : ''}
+    <button class="primary" data-page="home">К профессиям</button>
+  </section>`);
+  const saved = document.querySelector('#saved');
+  if (!Object.keys(progress).length) saved.textContent = t('Пройди первую профпробу, чтобы увидеть свой итог.');
+  for (const [index, interest] of interests.entries()) {
+    const matching = Object.entries(progress).filter(([, result]) => result.interest === index);
+    if (!matching.length) continue;
+    const group = document.createElement('section');
+    group.className = 'interest-group';
+    const title = document.createElement('h3');
+    title.textContent = t(interest);
+    group.append(title);
+    for (const [id, result] of matching) {
+
+    const card = document.createElement('section');
+    card.className = 'feedback';
+    card.dataset.job = id;
+    for (const [tag,value] of [
+      ['h4',professions[id].title], ['p',resultSummary(id, result)],
+      ['p',t('Что ты попробовал(а):')+' '+professions[id].skill+'.']
+    ]) {
+      const node = document.createElement(tag);
+      node.textContent = value;
+      card.append(node);
+    }
+      group.append(card);
+    }
+    saved.append(group);
+  }
+}
+
+function exportResults() {
+  const rows = [
+    ['Профессия', 'Задание', 'Итог', 'Рабочий навык', 'Интерес'].map(label => t(label)),
+    ...Object.entries(professions).filter(([id]) => progress[id]).map(([id, job]) =>
+      [job.title, job.intro, resultSummary(id, progress[id]), job.skill, t(interests[progress[id].interest])])
+  ];
+  const csv = rows.map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', csv], {type: 'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'Orle-itogi.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {page, stop, action} = button.dataset;
+  if (page) openPage(page);
+  else if (action === 'export') exportResults();
+  else if (action === 'more-careers') {
+    const start = careerLimit;
+    careerLimit += pageSize;
+    renderCareerList();
+    document.querySelectorAll('#career-list button')[start]?.focus();
+  }
+  else if (action === 'catalog') {
+    document.querySelector('#catalog-title').focus({preventScroll:true});
+    document.querySelector('#catalog').scrollIntoView();
+  } else if (stop || action === 'undo') {
+    if (stop) route.push(Number(stop));
+    else route.pop();
+    updateRoute();
+    const nextButton = document.querySelector('[data-stop]:not(:disabled)') || document.querySelector('#mission [type="submit"]');
+    nextButton.focus({preventScroll:true});
+  }
+});
+app.addEventListener('input', event => {
+  if (event.target.id !== 'career-search') return;
+  careerSearch = event.target.value;
+  careerLimit = pageSize;
+  renderCareerList();
+});
+app.addEventListener('change', event => {
+  if (event.target.id === 'career-group') {
+    careerGroup = event.target.value;
+    careerLimit = pageSize;
+    renderCareerList();
+  }
+  if (event.target.closest('#mission')) clearReview();
+});
+app.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(event.target);
+  if (event.target.id === 'daily-form') {
+    const today = dayNumber();
+    if (openedDay !== today || Object.hasOwn(dailyHistory, today)) {
+      openPage('daily');
+      return;
+    }
+    dailyHistory[today] = Number(values.get('daily-choice'));
+    let saved = true;
+    try { localStorage.setItem(dailyKey, JSON.stringify(dailyHistory)); }
+    catch { saved = false; }
+    renderDaily();
+    app.querySelector('.feedback h3').focus();
+    if (!saved) app.querySelector('#daily-status').textContent = t('Результат доступен до закрытия страницы.');
+  } else if (event.target.id === 'mission') {
+    if (active === 'logistics' && route.length !== 3) return;
+    const review = showReview(values);
+    document.querySelector('#message').textContent = '';
+    review.querySelector('h3').focus();
+  } else if (event.target.id === 'reflection' && assessment) {
+    const {detail, ...result} = assessment;
+    progress[active] = {...result, interest:Number(values.get('interest'))};
+    let message = t('Итог сохранён. Он доступен в разделе «Мои итоги».');
+    try { localStorage.setItem(storageKey, JSON.stringify(progress)); }
+    catch { message = t('Итог доступен в разделе «Мои итоги» до закрытия страницы.'); }
+    document.querySelector('#message').textContent = message;
+    updateCount();
+  }
+});
+document.querySelector('#language').addEventListener('change', event => changeLanguage(event.target.value));
+
+const L=(ru,kk,en)=>({ru,kk,en}[language]);
+const modules=[['city','🏙️','Город профессий','Мамандықтар қаласы','Career city'],['lab','💻','IT-лаборатория','IT зертханасы','IT lab'],['skills','📊','Паспорт навыков','Дағдылар паспорты','Skills passport'],['future','🚀','Мой путь','Менің жолым','My roadmap'],['compare','⚖️','Сравнение профессий','Мамандықтарды салыстыру','Compare careers'],['startup','💡','Startup Lab','Startup зертханасы','Startup Lab'],['wheel','🎲','Колесо профессий','Мамандықтар дөңгелегі','Career wheel'],['portfolio','🏆','Портфолио и награды','Портфолио және марапаттар','Portfolio and rewards']];
+let labDone={};try{labDone=JSON.parse(localStorage.getItem('orle-lab')||'{}')}catch{}
+const xp=()=>Object.keys(progress).length*100+Object.keys(dailyHistory).length*20+Object.keys(labDone).length*50;
+const optionsJobs=()=>Object.entries(professions).map(([id,j])=>`<option value="${id}">${j.title}</option>`).join('');
+function hub(){return `<section class="orle-hub"><h2>${L('Твоя вселенная возможностей','Мүмкіндіктер әлемі','Your world of possibilities')}</h2><p>⚡ ${xp()} XP · 🪙 ${Math.floor(xp()/10)} · ${L('Уровень','Деңгей','Level')} ${1+Math.floor(xp()/200)}</p><div class="orle-grid">${modules.map(([id,icon,...names],i)=>`<button style="--h:${i*43+205}" data-page="${id}"><span>${icon}</span>${names[{ru:0,kk:1,en:2}[language]]}</button>`).join('')}</div></section>`}
+function renderExtra(id){let body='';const label=modules.find(m=>m[0]===id);if(id==='city')body=`<div class="orle-grid">${Object.entries(careerGroups).map(([k,g],i)=>`<button style="--h:${i*41+120}" data-district="${k}"><span>${g[3]}</span>${g[{ru:0,kk:1,en:2}[language]]}</button>`).join('')}</div>`;
+if(id==='lab')body=`<h3>HTML / CSS</h3><textarea id="webcode" rows="8" style="width:100%;font-family:monospace">&lt;h1 style="color:purple"&gt;Örle&lt;/h1&gt;
+&lt;p&gt;Hello world!&lt;/p&gt;</textarea><button data-lab="run">▶ ${L('Запустить','Іске қосу','Run')}</button><iframe id="preview" sandbox title="Preview" style="width:100%;height:180px;background:white;border:1px solid #ddd"></iframe><h3>Python</h3><pre>for i in range(3):
+    print(i)</pre><p>${L('Что выведет код?','Код не шығарады?','What is the output?')}</p><button data-quiz="wrong">1 2 3</button> <button data-quiz="python">0 1 2</button><h3>${L('Кибербезопасность','Киберқауіпсіздік','Cybersecurity')}</h3><p>${L('Письмо просит срочно сообщить пароль. Что делать?','Хат құпиясөзді сұрайды. Не істеу керек?','An email urgently asks for your password. What do you do?')}</p><button data-quiz="wrong">${L('Отправить','Жіберу','Send')}</button> <button data-quiz="cyber">${L('Не отправлять','Жібермеу','Do not send')}</button><p id="labfeedback" role="status"></p>`;
+if(id==='skills'||id==='portfolio')body=`<p>⚡ ${xp()} XP · 🪙 ${Math.floor(xp()/10)}</p><p>${L('Выполненные профессиональные пробы','Орындалған кәсіби сынақтар','Completed career trials')}: ${Object.keys(progress).length}</p>${Object.entries(careerGroups).map(([k,g])=>{let n=Object.keys(progress).filter(j=>professions[j]?.group===k).length;return `<p>${g[{ru:0,kk:1,en:2}[language]]}: ${n} <progress value="${n}" max="${Object.values(professions).filter(j=>j.group===k).length||1}"></progress></p>`}).join('')}<p>${L('Это показатели активности, не диагностика способностей.','Бұл белсенділік көрсеткіші, қабілет диагностикасы емес.','Activity indicators, not an aptitude diagnosis.')}</p><button data-page="results">${L('Подробные итоги','Толық нәтиже','Detailed results')}</button>`;
+if(id==='future'||id==='compare')body=`<select id="jobA">${optionsJobs()}</select>${id==='compare'?`<select id="jobB">${optionsJobs()}</select>`:''}<button data-lab="${id}">${L('Показать','Көрсету','Show')}</button><div id="extraout"></div>`;
+if(id==='wheel')body=`<button data-lab="spin">🎲 ${L('Крутить','Айналдыру','Spin')}</button><div id="extraout"></div>`;
+if(id==='startup')body=`<p>${L('Бюджет проекта: 100 000 ₸. Распредели средства.','Жоба бюджеті: 100 000 ₸. Қаражатты бөл.','Project budget: 100,000 ₸. Allocate funds.')}</p>${[L('Разработка','Әзірлеу','Development'),L('Реклама','Жарнама','Marketing'),L('Резерв','Қор','Reserve')].map((x,i)=>`<label>${x}<input id="budget${i}" type="number" min="0" value="0"></label>`).join('')}<button data-lab="budget">${L('Проверить','Тексеру','Check')}</button><div id="extraout"></div>`;
+app.innerHTML=`<section class="panel"><button data-page="home">← Örle</button><h1>${label[1]} ${label[{ru:2,kk:3,en:4}[language]]}</h1>${body}</section>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.district){openPage('home');careerGroup=d.district;careerSearch='';renderCareerList();document.querySelector('#catalog').scrollIntoView();}if(d.quiz){if(d.quiz!=='wrong'){labDone[d.quiz]=true;try{localStorage.setItem('orle-lab',JSON.stringify(labDone))}catch{}}document.querySelector('#labfeedback').textContent=d.quiz==='wrong'?L('Попробуй ещё','Қайта көр','Try again'):L('Верно!','Дұрыс!','Correct!');}if(!d.lab)return;const out=document.querySelector('#extraout');if(d.lab==='run'){document.querySelector('#preview').srcdoc=document.querySelector('#webcode').value;return;}if(d.lab==='spin'){const ids=Object.keys(professions),k=ids[Math.floor(Math.random()*ids.length)];out.innerHTML=`<h2>${professions[k].title}</h2><p>${professions[k].intro}</p><button data-page="${k}">${L('Начать пробу','Сынақты бастау','Start trial')}</button>`;}if(d.lab==='budget'){const a=[0,1,2].map(i=>Number(document.querySelector('#budget'+i).value));out.textContent=a.every(x=>x>=0)&&a.reduce((x,y)=>x+y,0)===100000?L('Бюджет распределён!','Бюджет бөлінді!','Budget allocated!'):L('Распредели ровно 100 000 ₸ без отрицательных сумм.','100 000 ₸ дәл бөл.','Allocate exactly 100,000 ₸ without negative values.');}if(d.lab==='compare'||d.lab==='future'){const k=document.querySelector('#jobA').value;const ids=d.lab==='compare'?[k,document.querySelector('#jobB').value]:[k];out.innerHTML=ids.map(k=>`<h3>${professions[k].title}</h3><p>${professions[k].field} · ${professions[k].intro}</p><button data-page="${k}">${L('Практическая проба','Кәсіби сынақ','Career trial')}</button>`).join('')+(d.lab==='future'?`<p>${L('1. Изучи профессию. 2. Выбери профильные предметы. 3. Проверь требования колледжей и вузов. 4. Собери портфолио.','1. Мамандықты зертте. 2. Бейіндік пәндерді таңда. 3. Оқу талаптарын тексер. 4. Портфолио жина.','1. Explore the career. 2. Choose relevant subjects. 3. Check admission requirements. 4. Build a portfolio.')}</p>`:'');}});
+
+const extraModules=[['match','🧭','Career Match','Мамандық таңдау','Career Match'],['myth','🧠','Миф или правда','Аңыз не шындық','Myth or fact'],['dayjob','🎭','День специалиста','Маманның бір күні','Day at work'],['education','🎓','Образование и ЕНТ','Білім және ҰБТ','Education and UNT'],['projects','🛠️','Генератор проектов','Жоба генераторы','Project generator'],['futurejobs','🤖','Профессии будущего','Болашақ мамандықтары','Future careers'],['battle','⚔️','IT-челлендж','IT сынағы','IT challenge']];modules.push(...extraModules);
+const tr=a=>L(...a), btn=(id,txt)=>`<button data-new="${id}">${tr(txt)}</button>`, outbox='<div id="newout" aria-live="polite"></div>';
+const questions=[['Как защитить аккаунт?','Аккаунтты қалай қорғауға болады?','How to protect an account?'],['Что делает аналитик?','Талдаушы не істейді?','What does an analyst do?'],['Как проверить сайт?','Сайтты қалай тексеруге болады?','How to test a website?']];
+const choices=[[['Уникальный пароль и 2FA','Бірегей құпиясөз және 2FA','Unique password and 2FA'],['Один пароль везде','Барлық жерде бір құпиясөз','Reuse passwords']],[['Ищет закономерности','Заңдылықтарды іздейді','Finds patterns'],['Удаляет все данные','Барлық деректерді жояды','Deletes all data']],[['Проверить разные экраны','Әртүрлі экрандарды тексеру','Test different screens'],['Только посмотреть логотип','Тек логотипті қарау','Only look at the logo']]];
+let qIndex=0;const oldExtra=renderExtra;
+function award(k){labDone[k]=true;try{localStorage.setItem('orle-lab',JSON.stringify(labDone))}catch{}}
+function quizMarkup(){return `<h3>${tr(questions[qIndex])}</h3>${choices[qIndex].map((c,i)=>btn('answer'+i,c)).join(' ')}${outbox}`;}
+renderExtra=function(id){if(!extraModules.some(m=>m[0]===id)){oldExtra(id);if(id==='lab'){app.querySelector('.panel').insertAdjacentHTML('beforeend',`<hr><h2>Python IDE</h2><p>${L('Для запуска Python нужен интернет при первой загрузке.','Python алғаш жүктелгенде интернет қажет.','Python requires internet on first load.')}</p><textarea id="pycode" rows="6" style="width:100%">for i in range(5):\n    print(i*i)</textarea>${btn('py',['Выполнить','Орындау','Execute'])}<pre id="pyout"></pre><h3>${L('Алгоритм: упорядочи шаги','Алгоритм: қадамдарды ретте','Algorithm: order the steps')}</h3><p>${L('Введите порядок: 1 — вывести результат, 2 — ввод данных, 3 — вычисление','Ретін енгіз: 1 — нәтиже, 2 — енгізу, 3 — есептеу','Enter order: 1 output, 2 input, 3 calculate')}</p><input id="alg" placeholder="123">${btn('alg',['Проверить','Тексеру','Check'])}${outbox}`)}return;}
+let body='';if(id==='match')body=`<p>${L('Выбери интересующее направление. Рекомендация не является психологическим тестом.','Қызықты бағытты таңда. Бұл психологиялық тест емес.','Choose an interest. This is not a psychological assessment.')}</p><select id="interestGroup">${Object.entries(careerGroups).map(([k,g])=>`<option value="${k}">${g[{ru:0,kk:1,en:2}[language]]}</option>`).join('')}</select>${btn('match',['Подобрать','Таңдау','Match'])}`;
+if(id==='myth')body=`<h3>${L('Программисту не нужны навыки общения.','Бағдарламашыға қарым-қатынас дағдылары қажет емес.','Programmers do not need communication skills.')}</h3>${btn('myth0',['Правда','Шындық','Fact'])} ${btn('myth1',['Миф','Аңыз','Myth'])}`;
+if(id==='dayjob')body=`<select id="daycareer">${optionsJobs()}</select>${btn('day',['Начать рабочий день','Жұмыс күнін бастау','Start workday'])}`;
+if(id==='education')body=`<h3>${L('Калькулятор пробного ЕНТ','ҰБТ сынақ калькуляторы','Practice UNT calculator')}</h3>${[20,10,10,50,50].map((n,i)=>`<label>${L('Раздел','Бөлім','Section')} ${i+1} (0–${n}) <input class="entval" type="number" min="0" max="${n}" value="0"></label>`).join('')}${btn('ent',['Сумма','Жиынтық','Total'])}<h3>${L('Образовательные ресурсы Казахстана','Қазақстанның білім ресурстары','Kazakhstan education resources')}</h3><p><a href="https://testcenter.kz/" target="_blank" rel="noopener">testcenter.kz</a> · <a href="https://www.gov.kz/" target="_blank" rel="noopener">gov.kz</a> · <a href="https://ku.edu.kz/" target="_blank" rel="noopener">Kozybayev University</a></p>`;
+if(id==='projects')body=`<select id="projectGroup">${Object.entries(careerGroups).map(([k,g])=>`<option value="${k}">${g[{ru:0,kk:1,en:2}[language]]}</option>`).join('')}</select>${btn('project',['Создать идею','Идея құру','Generate idea'])}`;
+if(id==='futurejobs')body=Object.entries(professions).filter(([k,j])=>['it','engineering'].includes(j.group)).slice(0,24).map(([k,j])=>`<button data-page="${k}" style="margin:5px">${j.icon} ${j.title}</button>`).join('');
+if(id==='battle'){qIndex=0;body=quizMarkup();}else body+=outbox;const m=modules.find(m=>m[0]===id);app.innerHTML=`<section class="panel"><button data-page="home">← Örle</button><h1>${m[1]} ${m[{ru:2,kk:3,en:4}[language]]}</h1>${body}</section>`;};
+document.addEventListener('click',async e=>{let k=e.target.closest('button')?.dataset.new;if(!k)return;let o=document.querySelector('#newout');if(k==='match'||k==='project'){let g=document.querySelector(k==='match'?'#interestGroup':'#projectGroup').value;let jobs=Object.entries(professions).filter(([i,j])=>j.group===g);if(k==='match')o.innerHTML=jobs.slice(0,6).map(([i,j])=>`<p><button data-page="${i}">${j.title}</button></p>`).join('');else {let j=jobs[Math.floor(Math.random()*jobs.length)]?.[1];o.textContent=L('Создай интерактивный тренажёр для профессии: ','Мамандыққа интерактивті тренажер жаса: ','Build an interactive simulator for: ')+j?.title+L('. Этапы: исследование, прототип, код, тестирование.','. Кезеңдер: зерттеу, прототип, код, сынақ.','. Steps: research, prototype, code, test.');}}if(k==='day'){let id=document.querySelector('#daycareer').value;o.innerHTML=`<h3>${professions[id].title}</h3><p>${professions[id].intro}</p><button data-page="${id}">${L('Выполнить рабочую задачу','Жұмыс тапсырмасын орындау','Complete work task')}</button>`;}if(k.startsWith('myth')){o.textContent=k==='myth1'?L('Верно! Командная работа важна.','Дұрыс! Топтық жұмыс маңызды.','Correct! Teamwork matters.'):L('Попробуй ещё','Қайта көр','Try again');if(k==='myth1')award(k);}if(k==='ent'){let a=[...document.querySelectorAll('.entval')];o.textContent=a.every(x=>x.value!==''&&Number.isInteger(+x.value)&&+x.value>=0&&+x.value<=+x.max)?a.reduce((s,x)=>s+ +x.value,0)+' / 140':L('Проверь значения','Мәндерді тексер','Check values');}if(k==='alg'){let ok=document.querySelector('#alg').value.replace(/\s/g,'')==='231';o.textContent=ok?'✓ 231':L('Попробуй ещё','Қайта көр','Try again');if(ok)award(k);}if(k==='answer0'){award('battle'+qIndex);qIndex++;if(qIndex===questions.length)o.textContent='🏆 '+L('Челлендж пройден!','Сынақ аяқталды!','Challenge completed!');else {let p=app.querySelector('.panel');p.innerHTML=p.innerHTML.split('<h3>')[0]+quizMarkup();}}if(k==='answer1')o.textContent=L('Попробуй ещё','Қайта көр','Try again');if(k==='py'){let p=document.querySelector('#pyout');p.textContent='Loading Python…';try{let code=document.querySelector('#pycode').value;let w=new Worker(URL.createObjectURL(new Blob([`importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');onmessage=async e=>{try{let p=await loadPyodide();p.setStdout({batched:s=>postMessage(s)});await p.runPythonAsync(e.data);postMessage({done:true})}catch(e){postMessage(String(e));postMessage({done:true})}}`],{type:'text/javascript'})));let timer=setTimeout(()=>{w.terminate();p.textContent+='\nTimeout / offline';},60000);p.textContent='';w.onmessage=e=>{if(e.data.done){clearTimeout(timer);w.terminate()}else p.textContent+=e.data+'\n'};w.onerror=()=>{clearTimeout(timer);w.terminate();p.textContent='Python unavailable / offline'};w.postMessage(code);}catch(e){p.textContent=String(e)}}});
+
+const cityNames=[['it','IT-квартал','IT ауданы','Tech district','#7357db','💻'],['health','Медицинский центр','Медицина орталығы','Medical center','#e95c85','✚'],['education','Кампус знаний','Білім қалашығы','Learning campus','#e9a23b','📚'],['engineering','Инженерный парк','Инженерлік парк','Engineering park','#397bc5','⚙'],['trades','Мастерские','Шеберханалар','Workshops','#b77943','🔧'],['transport','Транспортный узел','Көлік торабы','Transport hub','#168ca8','🚆'],['business','Бизнес-центр','Бизнес орталығы','Business center','#5165b6','₸'],['creative','Арт-квартал','Өнер ауданы','Arts district','#c653b4','🎨'],['services','Агропарк','Агропарк','Agri park','#39965f','🌱']];
+let citySelected='it';
+function cityArt(i,c,icon){let buildings='';for(let j=0;j<3;j++){let x=42+j*38,y=75+(j%2)*12,h=35+((i*17+j*23)%45);buildings+=`<g><path d="M${x} ${y}l30 -13 23 12 -30 14z" fill="#ffffff" opacity=".8"/><path d="M${x} ${y}v${-h}l23 12v${h}z" fill="${c}"/><path d="M${x+23} ${y+12}v${-h}l30 -13v${h}z" fill="${c}" stroke="#fff" stroke-opacity=".3"/><path d="M${x} ${y-h}l30 -13 23 12 -30 14z" fill="${c}" stroke="white" stroke-opacity=".65"/>${Array.from({length:Math.floor(h/14)},(_,k)=>`<path d="M${x+28} ${y+4-k*14}l8 -3v-7l-8 3z M${x+40} ${y-1-k*14}l8 -3v-7l-8 3z" fill="#dff7ff"/>`).join('')}</g>`;}return `<svg viewBox="0 -30 220 150" aria-hidden="true"><path d="M8 82L110 34 212 82 110 130Z" fill="#b6dfad"/><path d="M8 82L110 130 212 82v7l-102 48L8 89z" fill="#83b990"/><path d="M23 82l87 -40 87 40 -87 40z" fill="#e8e5d9"/>${buildings}<g fill="#378d65"><circle cx="25" cy="78" r="9"/><circle cx="190" cy="76" r="10"/><circle cx="177" cy="94" r="8"/></g><circle cx="110" cy="-8" r="19" fill="white" stroke="${c}" stroke-width="3"/><text x="110" y="-1" text-anchor="middle" font-size="20">${icon}</text></svg>`;}
+function cityDetails(){let g=cityNames.find(a=>a[0]===citySelected),jobs=Object.entries(professions).filter(([k,j])=>j.group===g[0]);return `<h2>${g[5]} ${L(g[1],g[2],g[3])}</h2><p>${jobs.filter(([k])=>Object.hasOwn(progress,k)).length} / ${jobs.length} ${L('проб пройдено','сынақ орындалды','trials completed')}</p><div class="city-jobs">${jobs.map(([k,j])=>`<button data-page="${k}">${Object.hasOwn(progress,k)?'✓ ':''}${j.icon||''} ${j.title}</button>`).join('')}</div>`;}
+const previousCityRender=renderExtra;
+function worldMap(){
+const P=(x,y,z=0)=>[650+(x-y)*.88,90+(x+y)*.43-z];
+const poly=(pts,c,stroke='none')=>`<polygon points="${pts.map(a=>P(...a).join(',')).join(' ')}" fill="${c}" stroke="${stroke}" stroke-width="1"/>`;
+const r=(x,y,w,d,c,z=0)=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c);
+const line=(a,b,c,w)=>`<path d="M${P(...a)} L${P(...b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function building(x,y,w,d,h,c,roof,kind=''){let a=r(x+8,y+8,w,d,'#49644a44');a+=poly([[x,y+d,0],[x+w,y+d,0],[x+w,y+d,h],[x,y+d,h]],c,'#ffffff44');a+=poly([[x+w,y,0],[x+w,y+d,0],[x+w,y+d,h],[x+w,y,h]],'#526b80',' #ffffff44');a+=r(x,y,w,d,roof,h);for(let z=13;z<h-5;z+=19)for(let u=9;u<w-9;u+=19)a+=poly([[x+u,y+d,z],[x+u+11,y+d,z],[x+u+11,y+d,z+10],[x+u,y+d,z+10]],'#bcecf6');if(kind==='house'){a+=poly([[x,y,h],[x+w,y,h],[x+w,y+d/2,h+24],[x,y+d/2,h+24]],roof)+poly([[x,y+d/2,h+24],[x+w,y+d/2,h+24],[x+w,y+d,h],[x,y+d,h]],'#b75b39');}return a;}
+function tree(x,y){let [a,b]=P(x,y);return `<ellipse cx="${a+5}" cy="${b}" rx="12" ry="5" fill="#47783e55"/><path d="M${a} ${b}v-17" stroke="#84623d" stroke-width="4"/><circle cx="${a}" cy="${b-21}" r="13" fill="#31874e"/><circle cx="${a-4}" cy="${b-26}" r="9" fill="#80c94e"/>`;}
+function mark(x,y,z,txt,size=22){let [a,b]=P(x,y,z);return `<text x="${a}" y="${b}" text-anchor="middle" font-size="${size}" font-weight="900" fill="white" stroke="#304d65" stroke-width=".6" paint-order="stroke">${txt}</text>`;}
+let art=poly([[-30,-30,-18],[760,-30,-18],[760,760,-18],[-30,760,-18]],'#57965b')+r(-30,-30,790,790,'#a9d477');
+for(let k of [0,240,480,720]){art+=r(k-13,0,38,740,'#d8d8c8')+r(k-7,0,26,740,'#66747b')+r(0,k-13,740,38,'#d8d8c8')+r(0,k-7,740,26,'#66747b');for(let j=25;j<720;j+=32)art+=r(k+5,j,2,15,'#f8e6a2')+r(j,k+5,15,2,'#f8e6a2');}
+let labels='';for(let i=0;i<9;i++){let g=cityNames[i],x=28+(i%3)*240,y=28+Math.floor(i/3)*240,c=g[4],a=r(x,y,190,190,'#b9df91');const B=(u,v,w,d,h,col,roof,kind)=>building(x+u,y+v,w,d,h,col,roof,kind);const R=(u,v,w,d,col,z=0)=>r(x+u,y+v,w,d,col,z);const M=(u,v,z,txt,size)=>mark(x+u,y+v,z,txt,size);
+a+=R(10,10,170,170,'#e4e5cc');
+if(i===0){a+=B(20,20,64,70,125,'#4b86b8','#c3e8f5')+B(100,45,60,75,82,'#7364b8','#a9a3e8')+B(30,120,75,35,30,'#456e9e','#d8f3ff')+M(52,55,132,'IT',24);}
+if(i===1){a+=B(25,30,140,65,55,'#f3eee5','#f7f9f6')+B(65,95,65,55,48,'#e4a5a5','#f7f9f6')+R(77,49,35,10,'#e64b56',56)+R(89,37,11,34,'#e64b56',56)+M(95,112,55,'✚',32);}
+if(i===2){a+=B(25,25,135,55,42,'#e2b46c','#cf754c','house')+B(25,85,48,62,35,'#e7bd7c','#d17b50','house')+R(90,90,80,65,'#64a95b')+R(96,96,68,53,'#7dbd67')+line([x+130,y+96],[x+130,y+149],'white',2)+M(90,45,73,'ABC',20);}
+if(i===3){a+=B(20,20,95,85,58,'#7e9ba9','#d5e4e8')+B(125,30,30,30,90,'#e3aa52','#f7dc92')+R(20,125,150,35,'#a9b1b0')+line([x+145,y+45,90],[x+65,y+45,90],'#f0b52e',8)+line([x+65,y+45,90],[x+65,y+45,20],'#777',2)+M(60,65,64,'⚙',32);}
+if(i===4){a+=B(20,20,145,70,40,'#a8aab0','#c4c9ce')+B(25,105,75,45,30,'#bd845d','#d9a46d','house')+B(125,95,18,18,85,'#b66d51','#ddd')+B(150,95,18,18,105,'#b66d51','#ddd')+M(85,50,45,'⚒',30);}
+if(i===5){a+=R(12,20,165,145,'#9aa7a8');for(let j=0;j<3;j++){a+=R(18,35+j*40,150,4,'#48535d')+R(18,45+j*40,150,4,'#48535d');for(let k=0;k<9;k++)a+=R(20+k*16,33+j*40,3,15,'#c6b69e');}a+=B(25,35,105,18,15,'#398bb6','#e7f6fc')+B(55,75,100,18,15,'#e3a343','#fff2d2')+B(20,150,130,25,25,'#7f9ba5','#e4e9e9')+M(85,42,22,'🚆',25);}
+if(i===6){a+=B(22,20,62,68,145,'#527ca5','#c5eaf5')+B(100,35,65,65,105,'#658fba','#d6eef5')+B(40,115,110,40,35,'#8c9ba9','#f1e4bd')+M(50,50,150,'₸',28);}
+if(i===7){a+=B(25,25,125,80,45,'#d68db2','#f5c3da')+B(35,110,55,45,32,'#d7a65b','#f5d48a','house')+R(110,120,55,40,'#a7d4b1')+M(85,60,50,'🎨',34);}
+if(i===8){a+=R(10,10,115,145,'#a87946');for(let j=0;j<7;j++)a+=R(15+j*15,15,7,135,j%2?'#82b548':'#d9c35d');a+=B(130,25,42,60,30,'#c47d51','#dc9564','house')+B(125,105,48,45,40,'#e2d1a0','#c77550','house')+M(150,50,65,'🌾',28);}
+for(let j=0;j<5;j++)a+=tree(x+8+j*42,y+183);let [lx,ly]=P(x+96,y+95,[145,85,85,105,110,65,165,75,75][i]);let jobs=Object.entries(professions).filter(([k,j])=>j.group===g[0]),done=jobs.filter(([k])=>Object.hasOwn(progress,k)).length;art+=`<g class="world-district" data-city="${g[0]}" role="button" tabindex="0" aria-label="${L(g[1],g[2],g[3])}">${a}</g>`;labels+=`<g class="world-district map-pin" data-city="${g[0]}" role="button" tabindex="0"><path d="M${lx-8} ${ly+15}l8 12 8-12" fill="${c}"/><rect x="${lx-82}" y="${ly-20}" width="164" height="37" rx="12" fill="white" stroke="${c}" stroke-width="2"/><text x="${lx}" y="${ly-5}" text-anchor="middle" font-size="12" font-weight="bold">${g[5]} ${L(g[1],g[2],g[3])}</text><text x="${lx}" y="${ly+9}" text-anchor="middle" font-size="10" fill="#526274">${done}/${jobs.length} ${L('проб','сынақ','trials')}</text></g>`;}
+return `<svg id="world-svg" viewBox="-65 -85 1430 880" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#8bd9e7">${art}${labels}</svg>`;}
+renderExtra=function(id){if(id!=='city')return previousCityRender(id);app.innerHTML=`<section class="city-full"><div class="city-top"><button data-page="home">← Örle</button><h1>Örle City</h1><span>${L('Выбери здание на карте','Картадан ғимарат таңда','Choose a building on the map')}</span><button data-zoom="1.25">＋</button><button data-zoom="0.8">−</button><button data-zoom="0">↺</button></div><div class="city-viewport">${worldMap()}</div><dialog id="city-dialog"><button id="city-close" aria-label="Close">✕</button><section id="city-details"></section></dialog></section>`;let svg=document.querySelector('#world-svg'),drag=null;svg.addEventListener('pointerdown',e=>{if(e.target.closest('[data-city]'))return;let v=svg.viewBox.baseVal;drag={x:e.clientX,y:e.clientY,a:v.x,b:v.y};svg.setPointerCapture(e.pointerId);});svg.addEventListener('pointermove',e=>{if(!drag)return;let v=svg.viewBox.baseVal,k=v.width/svg.clientWidth;v.x=drag.a-(e.clientX-drag.x)*k;v.y=drag.b-(e.clientY-drag.y)*k;});svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-zoom]');if(b){let v=document.querySelector('#world-svg').viewBox.baseVal,n=+b.dataset.zoom;if(!n){v.x=-65;v.y=-85;v.width=1430;v.height=880;}else{let w=Math.max(400,Math.min(2000,v.width/n)),h=w*880/1430;v.x+=(v.width-w)/2;v.y+=(v.height-h)/2;v.width=w;v.height=h;}}let d=e.target.closest('[data-city]');if(d){citySelected=d.dataset.city;document.querySelector('#city-details').innerHTML=cityDetails();document.querySelector('#city-dialog').showModal();}if(e.target.id==='city-close')document.querySelector('#city-dialog').close();});
+document.addEventListener('keydown',e=>{if(e.target.matches('.world-district')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+
+
+const qIcons=['M3 10l9-7 9 7v11H3z','M3 21V8l6-4v17m0-12 6-4v16m0-10 6-4v14','M4 5h16v12H4zM8 21h8M12 17v4','M4 20V4m0 16h16M8 16v-4m4 4V8m4 8V5','M12 3l6 9-6 9-6-9z','M4 6h16M4 12h16M4 18h16','M12 3v18M4 7h16M4 17h16','M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18','M5 3h14v7a7 7 0 0 1-14 0zM12 17v4M8 21h8'];
+function qIcon(i){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${qIcons[i%qIcons.length]}"/></svg>`}
+function qNav(){let entries=[['home','Главная','Басты бет','Home'],...modules.map(m=>[m[0],...m.slice(2)]),['daily','Миссия дня','Күн тапсырмасы','Daily mission'],['results','Мои итоги','Нәтижелерім','My results']];document.querySelector('#q-side').innerHTML=`<div class="q-logo">Örle.<small>QAZAQ FUTURE</small></div><div class="q-label">${L('НАВИГАЦИЯ','МӘЗІР','EXPLORE')}</div>`+entries.map(([id,a,b,c],i)=>`<button data-qpage="${id}" class="${active===id?'active':''}">${qIcon(i)}${L(a,b,c)}</button>`).join('');}
+const qMascot=`<svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg"><ellipse cx="170" cy="232" rx="103" ry="15" fill="#302a86" opacity=".3"/><g transform="rotate(-8 170 130)"><rect x="99" y="124" width="142" height="96" rx="38" fill="#a6eee0"/><rect x="111" y="135" width="118" height="72" rx="28" fill="#e4fff8"/><path d="M147 169l18 18 32-38" fill="none" stroke="#15a69b" stroke-width="12" stroke-linecap="round"/><rect x="68" y="42" width="204" height="116" rx="49" fill="#d7d1ff"/><rect x="82" y="51" width="176" height="91" rx="38" fill="#272653"/><ellipse cx="132" cy="92" rx="13" ry="19" fill="#7ef1df"/><ellipse cx="207" cy="92" rx="13" ry="19" fill="#7ef1df"/><path d="M153 112q17 15 34 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M170 43V20" stroke="#e6dfff" stroke-width="8"/><circle cx="170" cy="16" r="12" fill="#ffdb72"/><rect x="49" y="79" width="24" height="43" rx="12" fill="#ffdb72"/><rect x="267" y="79" width="24" height="43" rx="12" fill="#ffdb72"/></g><path d="M29 45l6 15 15 6-15 6-6 15-6-15-15-6 15-6zM304 153l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffe68b"/></svg>`;
+const qHome=renderHome;renderHome=function(){qHome();let v=app.querySelector('.hero-visual');if(v)v.innerHTML=qMascot;let h=app.querySelector('.hero');if(h){h.insertAdjacentHTML('afterend',`<div class="q-stats"><div><small>${L('Профессии','Мамандықтар','Careers')}</small><strong>${Object.keys(professions).length}</strong></div><div><small>${L('Твой опыт','Тәжірибең','Your XP')}</small><strong>${xp()} XP</strong></div><div><small>${L('Уровень','Деңгей','Level')}</small><strong>${1+Math.floor(xp()/200)}</strong></div></div>`);h.insertAdjacentHTML('beforeend',`<svg class="q-pattern" viewBox="0 0 80 320" preserveAspectRatio="xMidYMid slice">${Array.from({length:5},(_,i)=>`<path transform="translate(0 ${i*64})" d="M40 0L70 32 40 64 10 32Z M40 12v40M22 32h36M40 12q-30 0-18 20M40 52q30 0 18-20" fill="none" stroke="white" stroke-width="3"/>`).join('')}</svg>`);}};
+const qOpen=openPage;openPage=function(page){qOpen(page);qNav()};const qLang=applyLanguage;applyLanguage=function(){qLang();qNav();document.querySelector('#q-theme').title=L('Сменить тему','Тақырыпты ауыстыру','Switch theme')};
+document.querySelector('#q-side').addEventListener('click',e=>{let b=e.target.closest('[data-qpage]');if(b)openPage(b.dataset.qpage)});let qDark=false;try{qDark=localStorage.getItem('orle-theme')==='dark'}catch{}function qTheme(){document.body.classList.toggle('q-dark',qDark);document.querySelector('#q-theme').textContent=qDark?'☀':'◐'}qTheme();document.querySelector('#q-theme').onclick=()=>{qDark=!qDark;qTheme();try{localStorage.setItem('orle-theme',qDark?'dark':'light')}catch{}};
+let qLast=xp();const qCount=updateCount;updateCount=function(){qCount();let n=xp();if(n>qLast){let toast=document.createElement('div');toast.className='q-toast';toast.setAttribute('role','status');toast.textContent='+'+(n-qLast)+' XP · '+L('Отличная работа!','Жарайсың!','Great work!');document.body.append(toast);setTimeout(()=>toast.remove(),2500)}qLast=n};
+
+
+let grade='9';try{grade=localStorage.getItem('orle-grade')||'9'}catch{}if(!['9','10','11'].includes(grade))grade='9';
+const gradeSelect=document.querySelector('#orle-grade');
+const gradeInfo={9:['Выбери направление и сравни колледж со старшей школой.','Бағыт таңдап, колледж бен жоғары сыныпты салыстыр.','Choose a direction and compare college with senior school.'],10:['Развивай навыки, проходи профессиональные пробы и создавай IT-проекты.','Дағдыларыңды дамыт, кәсіби сынақтардан өт және IT жобаларын жаса.','Build skills, try careers and create IT projects.'],11:['Выбери образовательную программу и подготовься к ЕНТ и поступлению.','Білім беру бағдарламасын таңдап, ҰБТ мен оқуға түсуге дайындал.','Choose a study program and prepare for entrance exams.']};
+function gradeLabels(){gradeSelect.setAttribute('aria-label',L('Класс','Сынып','Grade'));for(const o of gradeSelect.options)o.textContent=L(o.value+' класс',o.value+'-сынып','Grade '+o.value);gradeSelect.value=grade;}
+const gradeHome=renderHome;renderHome=function(){gradeHome();const el=document.createElement('section');el.className='grade-panel';el.innerHTML=`<strong>${L('Твой маршрут','Сенің бағытың','Your pathway')} · ${grade}</strong><p>${L(...gradeInfo[grade])}</p><button data-page="${grade==='10'?'lab':'city'}">${L('Исследовать профессии','Мамандықтарды зерттеу','Explore careers')}</button>`;el.querySelector('button').dataset.page='city';app.prepend(el);};
+const gradeLang=applyLanguage;applyLanguage=function(){gradeLang();gradeLabels()};gradeSelect.addEventListener('change',()=>{grade=gradeSelect.value;try{localStorage.setItem('orle-grade',grade)}catch{}openPage('home')});
+
+applyLanguage();
+openPage("home");
+updateCount();
+</script>
+</body>
+</html>
